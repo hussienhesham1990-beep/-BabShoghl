@@ -3,1323 +3,453 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>باب شغل | BabShoghl - منصة التوظيف المصرية</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cairo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              800: '#0F2544',
-              900: '#0A192F',
-              950: '#06101F',
-            },
-            skybrand: {
-              500: '#0EA5E9',
-              600: '#0284C7',
-            },
-            emeraldbrand: {
-              500: '#10B981',
-              600: '#059669',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>باب شغل | BabShoghl — وظائف مصر</title>
   <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --wa: #25d366;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #F4F7FB;
-      color: #0F172A;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    header {
+      background: linear-gradient(135deg, var(--primary), #1e293b);
+      color: #fff;
+      padding: 28px 16px;
     }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 16px; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
+    .brand h1 { margin: 0; font-size: 28px; }
+    .brand p { margin: 4px 0 0; opacity: 0.9; font-size: 14px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
+    .btn-primary { background: #fff; color: var(--primary-dark); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-outline { background: transparent; color: var(--primary-dark); border: 1px solid var(--border); }
+
+    .filters {
+      margin: -22px auto 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
     }
-    .fade-in {
-      animation: fadeIn 0.25s ease-out;
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .job-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .job-title { margin: 0 0 6px; font-size: 18px; }
+    .company { color: var(--primary-dark); font-weight: 700; font-size: 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .tag { background: #f1f5f9; padding: 4px 10px; border-radius: 999px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 { margin: 0; font-size: 19px; }
+    .close-btn { background: #f1f5f9; color: var(--text); padding: 6px 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 24px 16px 40px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-lg border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 gap-4">
-        <!-- Brand Logo -->
-        <button onclick="switchView('jobs')" class="flex items-center gap-3 text-right focus:outline-none group">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-skybrand-500 to-emeraldbrand-500 flex items-center justify-center shadow-md group-hover:scale-105 transition">
-            <i data-lucide="briefcase" class="w-6 h-6 text-white"></i>
-          </div>
-          <div>
-            <div class="text-xl font-extrabold tracking-tight leading-none flex items-center gap-1.5">
-              <span>باب شغل</span>
-              <span class="text-sky-400 text-sm font-bold">| BabShoghl</span>
-            </div>
-            <p class="text-[11px] text-slate-300 mt-1 hidden sm:block">فرصتك الجاية تبدأ من هنا</p>
-          </div>
-        </button>
-
-        <!-- Desktop Navigation Links -->
-        <nav id="desktop-nav" class="hidden md:flex items-center gap-1">
-          <button data-nav="jobs" onclick="switchView('jobs')" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2">
-            <i data-lucide="search" class="w-4 h-4"></i>
-            الوظائف
-          </button>
-          <button data-nav="companies" onclick="switchView('companies')" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2">
-            <i data-lucide="building-2" class="w-4 h-4"></i>
-            الشركات
-          </button>
-          <button data-nav="applications" onclick="switchView('applications')" class="nav-btn seeker-only px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2">
-            <i data-lucide="file-check-2" class="w-4 h-4"></i>
-            طلباتي
-            <span id="nav-apps-count" class="bg-emeraldbrand-500 text-white text-xs px-2 py-0.5 rounded-full font-bold">0</span>
-          </button>
-          <button data-nav="employer" onclick="switchView('employer')" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            للشركات / نشر وظيفة
-          </button>
-        </nav>
-
-        <!-- Role Switcher & Mobile Menu Button -->
-        <div class="flex items-center gap-2.5">
-          <button id="role-toggle-btn" onclick="toggleRole()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-            <span class="w-2.5 h-2.5 rounded-full bg-emeraldbrand-500" id="role-dot"></span>
-            <span id="role-label">وضع: باحث عن عمل</span>
-            <i data-lucide="repeat" class="w-4 h-4 text-sky-300"></i>
-          </button>
-          <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition" aria-label="القائمة">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
-        </div>
+<body>
+  <header>
+    <div class="container top-bar">
+      <div class="brand">
+        <h1>باب شغل — BabShoghl</h1>
+        <p>منصة توظيف سريعة في مصر — قدّم مباشرة عبر واتساب</p>
       </div>
-
-      <!-- Mobile Navigation -->
-      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
-        <button data-nav="jobs" onclick="switchView('jobs'); toggleMobileMenu()" class="nav-btn-mobile w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
-          <i data-lucide="search" class="w-4 h-4"></i> الوظائف
-        </button>
-        <button data-nav="companies" onclick="switchView('companies'); toggleMobileMenu()" class="nav-btn-mobile w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
-          <i data-lucide="building-2" class="w-4 h-4"></i> الشركات
-        </button>
-        <button data-nav="applications" onclick="switchView('applications'); toggleMobileMenu()" class="nav-btn-mobile seeker-only w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 justify-between">
-          <span class="flex items-center gap-2"><i data-lucide="file-check-2" class="w-4 h-4"></i> طلباتي والمحفوظة</span>
-          <span id="nav-apps-count-mobile" class="bg-emeraldbrand-500 text-white text-xs px-2 py-0.5 rounded-full font-bold">0</span>
-        </button>
-        <button data-nav="employer" onclick="switchView('employer'); toggleMobileMenu()" class="nav-btn-mobile w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i> للشركات / نشر وظيفة
-        </button>
+      <div class="actions">
+        <button class="btn-primary" id="openPostBtn">+ أضف وظيفة</button>
+        <button class="btn-wa" id="openQuickApplyBtn">تقديم سريع واتساب</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1">
-
-    <!-- ================= VIEW 1: JOBS (HERO + FEED) ================= -->
-    <section id="view-jobs" class="fade-in">
-      <!-- Hero Search Section -->
-      <div class="bg-gradient-to-bl from-navy-900 via-navy-800 to-sky-900 text-white py-12 sm:py-16 px-4 relative overflow-hidden">
-        <div class="absolute -top-24 -left-24 w-72 h-72 bg-skybrand-500/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-emeraldbrand-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-6xl mx-auto relative z-10 text-center">
-          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-sky-200 mb-5">
-            <span class="w-2 h-2 rounded-full bg-emeraldbrand-500 animate-pulse"></span>
-            أكثر من <span id="hero-total-jobs" class="font-extrabold text-white">0</span> وظيفة متاحة الآن في مصر
-          </div>
-          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
-            افتح لنفسك <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-300 to-emerald-300">باب شغل</span> جديد اليوم
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto mb-8">
-            منصة توظيف مصرية تجمعلك أفضل الفرص في المطاعم، المبيعات، التشغيل، الموارد البشرية، المحاسبة، والتكنولوجيا مع تقديم سريع في خطوة واحدة.
-          </p>
-
-          <!-- Smart Search Bar -->
-          <div class="bg-white rounded-3xl p-3 shadow-2xl max-w-5xl mx-auto text-slate-800">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-              <!-- Keyword -->
-              <div class="md:col-span-4 relative flex items-center">
-                <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-3.5 pointer-events-none"></i>
-                <input id="search-keyword" type="text" placeholder="المسمى الوظيفي أو المهارة..."
-                  oninput="renderJobs()"
-                  class="w-full pr-11 pl-3 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm font-medium transition" />
-              </div>
-              <!-- Location -->
-              <div class="md:col-span-3 relative flex items-center">
-                <i data-lucide="map-pin" class="w-5 h-5 text-slate-400 absolute right-3.5 pointer-events-none"></i>
-                <select id="search-location" onchange="renderJobs()"
-                  class="w-full pr-11 pl-3 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm font-medium appearance-none cursor-pointer transition">
-                  <option value="">كل المناطق والمحافظات</option>
-                  <option value="القاهرة">القاهرة</option>
-                  <option value="الجيزة">الجيزة</option>
-                  <option value="مدينة بدر">مدينة بدر</option>
-                  <option value="العبور">العبور</option>
-                  <option value="التجمع الخامس">التجمع الخامس</option>
-                  <option value="الإسكندرية">الإسكندرية</option>
-                  <option value="العاشر من رمضان">العاشر من رمضان</option>
-                  <option value="عن بُعد">عن بُعد</option>
-                </select>
-              </div>
-              <!-- Category -->
-              <div class="md:col-span-3 relative flex items-center">
-                <i data-lucide="layers" class="w-5 h-5 text-slate-400 absolute right-3.5 pointer-events-none"></i>
-                <select id="search-category" onchange="renderJobs()"
-                  class="w-full pr-11 pl-3 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm font-medium appearance-none cursor-pointer transition">
-                  <option value="">كل المجالات</option>
-                  <option value="مطاعم وكافيهات">مطاعم وكافيهات</option>
-                  <option value="مبيعات وتجزئة">مبيعات وتجزئة</option>
-                  <option value="موارد بشرية">موارد بشرية</option>
-                  <option value="محاسبة">محاسبة</option>
-                  <option value="تكنولوجيا معلومات">تكنولوجيا معلومات</option>
-                  <option value="تشغيل وعمليات">تشغيل وعمليات</option>
-                </select>
-              </div>
-              <!-- Search Button -->
-              <div class="md:col-span-2">
-                <button onclick="scrollToJobs()" class="w-full h-full min-h-[48px] bg-gradient-to-l from-skybrand-600 to-navy-800 hover:from-skybrand-500 hover:to-navy-900 text-white font-bold rounded-2xl transition shadow-md flex items-center justify-center gap-2 text-sm">
-                  <i data-lucide="search" class="w-4 h-4"></i>
-                  ابحث
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Category Pills -->
-          <div class="flex flex-wrap items-center justify-center gap-2 mt-6 text-xs">
-            <span class="text-slate-300 font-semibold">بحث سريع:</span>
-            <button onclick="quickFilter('مطاعم وكافيهات')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">مطاعم وكافيهات</button>
-            <button onclick="quickFilter('مبيعات وتجزئة')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">مبيعات وتجزئة</button>
-            <button onclick="quickFilter('تشغيل وعمليات')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">تشغيل وعمليات</button>
-            <button onclick="quickFilter('تكنولوجيا معلومات')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">تكنولوجيا معلومات</button>
-            <button onclick="resetFilters()" class="px-3.5 py-1.5 rounded-full bg-emeraldbrand-500/20 text-emerald-200 hover:bg-emeraldbrand-500/30 border border-emerald-400/30 transition">عرض الكل</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Jobs Content Grid -->
-      <div id="jobs-anchor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-          <!-- Sidebar Filters -->
-          <aside class="lg:col-span-3 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 lg:sticky lg:top-28">
-            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-              <h2 class="font-extrabold text-navy-900 flex items-center gap-2 text-base">
-                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-skybrand-600"></i>
-                تصفية النتائج
-              </h2>
-              <button onclick="resetFilters()" class="text-xs font-bold text-skybrand-600 hover:text-navy-900 transition">مسح الكل</button>
-            </div>
-
-            <!-- Job Type Filter -->
-            <div class="mb-6">
-              <h3 class="text-sm font-bold text-slate-800 mb-3">نوع الدوام</h3>
-              <div class="space-y-2.5 text-sm">
-                <label class="flex items-center gap-2.5 cursor-pointer group">
-                  <input type="checkbox" value="دوام كامل" onchange="renderJobs()" class="filter-type w-4 h-4 rounded text-skybrand-600 focus:ring-skybrand-500 border-slate-300" />
-                  <span class="text-slate-600 group-hover:text-navy-900 font-medium">دوام كامل</span>
-                </label>
-                <label class="flex items-center gap-2.5 cursor-pointer group">
-                  <input type="checkbox" value="دوام جزئي" onchange="renderJobs()" class="filter-type w-4 h-4 rounded text-skybrand-600 focus:ring-skybrand-500 border-slate-300" />
-                  <span class="text-slate-600 group-hover:text-navy-900 font-medium">دوام جزئي</span>
-                </label>
-                <label class="flex items-center gap-2.5 cursor-pointer group">
-                  <input type="checkbox" value="شفتات" onchange="renderJobs()" class="filter-type w-4 h-4 rounded text-skybrand-600 focus:ring-skybrand-500 border-slate-300" />
-                  <span class="text-slate-600 group-hover:text-navy-900 font-medium">شفتات</span>
-                </label>
-                <label class="flex items-center gap-2.5 cursor-pointer group">
-                  <input type="checkbox" value="عمل عن بُعد" onchange="renderJobs()" class="filter-type w-4 h-4 rounded text-skybrand-600 focus:ring-skybrand-500 border-slate-300" />
-                  <span class="text-slate-600 group-hover:text-navy-900 font-medium">عمل عن بُعد</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Experience Level Filter -->
-            <div class="mb-6">
-              <h3 class="text-sm font-bold text-slate-800 mb-3">مستوى الخبرة</h3>
-              <div class="space-y-2.5 text-sm">
-                <label class="flex items-center gap-2.5 cursor-pointer group">
-                  <input type="checkbox" value="حديث التخرج" onchange="renderJobs()" class="filter-exp w-4 h-4 rounded text-skybrand-600 focus:ring-skybrand-500 border-slate-300" />
-                  <span class="text-slate-600 group-hover:text-navy-900 font-medium">حديث التخرج</span>
-                </label>
-                <label class="flex items-center gap-2.5 cursor-pointer group">
-                  <input type="checkbox" value="متوسط الخبرة" onchange="renderJobs()" class="filter-exp w-4 h-4 rounded text-skybrand-600 focus:ring-skybrand-500 border-slate-300" />
-                  <span class="text-slate-600 group-hover:text-navy-900 font-medium">متوسط الخبرة</span>
-                </label>
-                <label class="flex items-center gap-2.5 cursor-pointer group">
-                  <input type="checkbox" value="مدير/إشراف" onchange="renderJobs()" class="filter-exp w-4 h-4 rounded text-skybrand-600 focus:ring-skybrand-500 border-slate-300" />
-                  <span class="text-slate-600 group-hover:text-navy-900 font-medium">مدير/إشراف</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Employer CTA Card -->
-            <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-5">
-              <h4 class="font-bold text-sm mb-1.5">هل تبحث عن موظفين؟</h4>
-              <p class="text-xs text-slate-300 leading-relaxed mb-4">انشر وظيفتك مجاناً الآن وابدأ في استقبال طلبات المرشحين فوراً.</p>
-              <button onclick="switchToEmployerPost()" class="w-full py-2.5 rounded-xl bg-emeraldbrand-500 hover:bg-emeraldbrand-600 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                انشر وظيفة جديدة
-              </button>
-            </div>
-          </aside>
-
-          <!-- Jobs List -->
-          <div class="lg:col-span-9">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-              <div>
-                <h2 class="text-xl font-extrabold text-navy-900">أحدث الوظائف المتاحة</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">تم العثور على <span id="results-count" class="font-bold text-navy-900">0</span> وظيفة مطابقة لبحثك</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs text-slate-500 font-semibold">ترتيب حسب:</span>
-                <select id="sort-jobs" onchange="renderJobs()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-skybrand-500 cursor-pointer">
-                  <option value="newest">الأحدث نشراً</option>
-                  <option value="salary">الأعلى راتباً</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="jobs-list" class="space-y-4">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
-      </div>
+  <main class="container">
+    <section class="filters" aria-label="فلاتر البحث">
+      <input id="searchInput" type="search" placeholder="ابحث بالمسمى الوظيفي أو الشركة..." />
+      <select id="areaFilter">
+        <option value="">كل المناطق</option>
+        <option value="التجمع الثالث">التجمع الثالث</option>
+        <option value="مدينة بدر">مدينة بدر</option>
+        <option value="العبور">العبور</option>
+        <option value="مدينة نصر">مدينة نصر</option>
+        <option value="المعادي">المعادي</option>
+      </select>
+      <button class="btn-outline" id="exportCsvBtn">تصدير الوظائف CSV</button>
     </section>
 
-    <!-- ================= VIEW 2: COMPANIES ================= -->
-    <section id="view-companies" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="mb-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">الشركات المميزة على باب شغل</h2>
-        <p class="text-slate-500 text-sm mt-1">تصفح أبرز الشركات والمؤسسات التي تقوم بالتوظيف الآن في السوق المصري.</p>
-      </div>
-      <div id="companies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- ================= VIEW 3: MY APPLICATIONS (JOB SEEKER) ================= -->
-    <section id="view-applications" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">لوحة طلباتي والوظائف المحفوظة</h2>
-          <p class="text-slate-500 text-sm mt-1">تابع حالة تقديماتك أولاً بأول وارجع للوظائف التي قمت بحفظها.</p>
-        </div>
-        <button onclick="switchView('jobs')" class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold flex items-center gap-2 transition">
-          <i data-lucide="search" class="w-4 h-4"></i>
-          تصفح المزيد من الوظائف
-        </button>
-      </div>
-
-      <!-- Summary Stats -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-sky-50 text-skybrand-600 flex items-center justify-center">
-            <i data-lucide="send" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-slate-500">إجمالي التقديمات</p>
-            <p id="stat-applied" class="text-2xl font-extrabold text-navy-900">0</p>
-          </div>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emeraldbrand-600 flex items-center justify-center">
-            <i data-lucide="calendar-check" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-slate-500">مقبول للمقابلة</p>
-            <p id="stat-interview" class="text-2xl font-extrabold text-navy-900">0</p>
-          </div>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <i data-lucide="bookmark" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-slate-500">الوظائف المحفوظة</p>
-            <p id="stat-saved" class="text-2xl font-extrabold text-navy-900">0</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabs -->
-      <div class="flex gap-2 border-b border-slate-200 mb-6">
-        <button id="tab-btn-applied" onclick="switchAppsTab('applied')" class="px-5 py-3 text-sm font-bold border-b-2 border-skybrand-600 text-skybrand-600 transition">
-          طلبات التقديم المرسلة
-        </button>
-        <button id="tab-btn-saved" onclick="switchAppsTab('saved')" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 transition">
-          الوظائف المحفوظة
-        </button>
-      </div>
-
-      <div id="apps-content-applied" class="space-y-4"></div>
-      <div id="apps-content-saved" class="hidden space-y-4"></div>
-    </section>
-
-    <!-- ================= VIEW 4: EMPLOYER PORTAL ================= -->
-    <section id="view-employer" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="bg-gradient-to-l from-navy-900 to-sky-900 text-white rounded-3xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-lg">
-        <div>
-          <span class="inline-block bg-emeraldbrand-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-bold px-3 py-1 rounded-full mb-3">بوابة أصحاب العمل والشركات</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">أدر وظائفك وفرز المتقدمين بسهولة</h2>
-          <p class="text-slate-300 text-sm mt-1.5 max-w-xl">انشر إعلان وظيفي جديد ليظهر فوراً في قائمة الوظائف الرئيسية، وتابع بيانات المتقدمين وحدث حالاتهم مباشرة.</p>
-        </div>
-        <div class="flex gap-3">
-          <div class="bg-white/10 backdrop-blur rounded-2xl px-5 py-3 text-center">
-            <div id="emp-stat-jobs" class="text-2xl font-extrabold">0</div>
-            <div class="text-xs text-slate-300">وظائف نشطة</div>
-          </div>
-          <div class="bg-white/10 backdrop-blur rounded-2xl px-5 py-3 text-center">
-            <div id="emp-stat-applicants" class="text-2xl font-extrabold text-emerald-300">0</div>
-            <div class="text-xs text-slate-300">متقدم جديد</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Post New Job Form -->
-        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80">
-          <h3 class="text-lg font-extrabold text-navy-900 mb-5 flex items-center gap-2">
-            <i data-lucide="file-plus-2" class="w-5 h-5 text-skybrand-600"></i>
-            نشر وظيفة جديدة
-          </h3>
-          <form id="post-job-form" onsubmit="handlePostJob(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">المسمى الوظيفي *</label>
-              <input id="pj-title" type="text" required placeholder="مثال: مدير فرع مطعم / محاسب مبيعات"
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم الشركة *</label>
-              <input id="pj-company" type="text" required placeholder="مثال: مجموعة مذاق للضيافة"
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">المجال *</label>
-                <select id="pj-category" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm">
-                  <option value="مطاعم وكافيهات">مطاعم وكافيهات</option>
-                  <option value="مبيعات وتجزئة">مبيعات وتجزئة</option>
-                  <option value="موارد بشرية">موارد بشرية</option>
-                  <option value="محاسبة">محاسبة</option>
-                  <option value="تكنولوجيا معلومات">تكنولوجيا معلومات</option>
-                  <option value="تشغيل وعمليات">تشغيل وعمليات</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">المنطقة / المحافظة *</label>
-                <select id="pj-location" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm">
-                  <option value="القاهرة">القاهرة</option>
-                  <option value="الجيزة">الجيزة</option>
-                  <option value="مدينة بدر">مدينة بدر</option>
-                  <option value="العبور">العبور</option>
-                  <option value="التجمع الخامس">التجمع الخامس</option>
-                  <option value="الإسكندرية">الإسكندرية</option>
-                  <option value="العاشر من رمضان">العاشر من رمضان</option>
-                  <option value="عن بُعد">عن بُعد</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">نوع الدوام *</label>
-                <select id="pj-type" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm">
-                  <option value="دوام كامل">دوام كامل</option>
-                  <option value="دوام جزئي">دوام جزئي</option>
-                  <option value="شفتات">شفتات</option>
-                  <option value="عمل عن بُعد">عمل عن بُعد</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">مستوى الخبرة *</label>
-                <select id="pj-exp" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm">
-                  <option value="حديث التخرج">حديث التخرج</option>
-                  <option value="متوسط الخبرة">متوسط الخبرة</option>
-                  <option value="مدير/إشراف">مدير/إشراف</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">الراتب المتوقع (جنيه مصري) *</label>
-              <input id="pj-salary" type="text" required placeholder="مثال: 10,000 - 14,000 ج.م"
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">الوصف الوظيفي *</label>
-              <textarea id="pj-desc" rows="3" required placeholder="اكتب نبذة مختصرة عن مهام الوظيفة والمزايا المتاحة..."
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm"></textarea>
-            </div>
-            <button type="submit" class="w-full py-3 rounded-xl bg-emeraldbrand-500 hover:bg-emeraldbrand-600 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-              نشر الوظيفة الآن
-            </button>
-          </form>
-        </div>
-
-        <!-- Applicants Management -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80">
-          <div class="flex items-center justify-between mb-5">
-            <h3 class="text-lg font-extrabold text-navy-900 flex items-center gap-2">
-              <i data-lucide="users" class="w-5 h-5 text-skybrand-600"></i>
-              إدارة المتقدمين للوظائف
-            </h3>
-            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">تحديث فوري</span>
-          </div>
-          <div id="employer-applicants-list" class="space-y-4">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <section class="jobs-grid" id="jobsGrid"></section>
   </main>
 
-  <!-- ================= JOB DETAILS & QUICK APPLY MODAL ================= -->
-  <div id="job-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl fade-in relative my-auto">
-      <!-- Modal Header -->
-      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-100 px-6 py-4 flex items-center justify-between z-10 rounded-t-3xl">
-        <div class="flex items-center gap-3">
-          <div id="modal-company-avatar" class="w-11 h-11 rounded-2xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-lg"></div>
-          <div>
-            <h3 id="modal-job-title" class="text-lg font-extrabold text-navy-900 leading-tight"></h3>
-            <p id="modal-company-name" class="text-xs font-semibold text-skybrand-600"></p>
-          </div>
+  <!-- Modal: Candidate Application -->
+  <div class="modal-backdrop" id="applyModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>تقديم على وظيفة</h2>
+        <button class="close-btn" data-close="applyModal">إغلاق</button>
+      </div>
+      <form id="applyForm">
+        <div class="field">
+          <label>المسمى الوظيفي</label>
+          <input id="applyJobTitle" type="text" required />
         </div>
-        <button onclick="closeJobModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition" aria-label="إغلاق">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <div class="field">
+          <label>الشركة</label>
+          <input id="applyCompany" type="text" required />
+        </div>
+        <div class="field">
+          <label>الاسم بالكامل</label>
+          <input id="applyName" type="text" required />
+        </div>
+        <div class="field">
+          <label>رقم الهاتف</label>
+          <input id="applyPhone" type="tel" placeholder="01xxxxxxxxx" required />
+        </div>
+        <div class="field">
+          <label>العمر</label>
+          <input id="applyAge" type="number" min="16" max="70" required />
+        </div>
+        <div class="field">
+          <label>المؤهل العلمي</label>
+          <input id="applyQual" type="text" required />
+        </div>
+        <div class="field">
+          <label>المنطقة</label>
+          <input id="applyArea" type="text" required />
+        </div>
+        <div class="field">
+          <label>الخبرة</label>
+          <input id="applyExp" type="text" placeholder="مثال: سنتان في المبيعات" />
+        </div>
+        <div class="field">
+          <label>ملاحظات</label>
+          <textarea id="applyNotes" rows="2"></textarea>
+        </div>
+        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">
+          إرسال الطلب عبر واتساب
         </button>
-      </div>
-
-      <div class="p-6 space-y-6">
-        <!-- Meta Tags -->
-        <div id="modal-meta-tags" class="flex flex-wrap gap-2"></div>
-
-        <!-- Description & Details -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 bg-slate-50 p-5 rounded-2xl border border-slate-100">
-          <div class="md:col-span-2">
-            <h4 class="font-bold text-navy-900 text-sm mb-2">الوصف الوظيفي</h4>
-            <p id="modal-job-desc" class="text-sm text-slate-600 leading-relaxed"></p>
-          </div>
-          <div>
-            <h4 class="font-bold text-navy-900 text-sm mb-2 flex items-center gap-1.5">
-              <i data-lucide="check-square" class="w-4 h-4 text-skybrand-600"></i> المتطلبات
-            </h4>
-            <ul id="modal-job-reqs" class="space-y-1.5 text-sm text-slate-600 list-disc list-inside"></ul>
-          </div>
-          <div>
-            <h4 class="font-bold text-navy-900 text-sm mb-2 flex items-center gap-1.5">
-              <i data-lucide="gift" class="w-4 h-4 text-emeraldbrand-600"></i> المزايا
-            </h4>
-            <ul id="modal-job-benefits" class="space-y-1.5 text-sm text-slate-600 list-disc list-inside"></ul>
-          </div>
-        </div>
-
-        <!-- Quick Apply Form -->
-        <div class="border-t border-slate-200 pt-6">
-          <div class="flex items-center justify-between mb-4">
-            <h4 class="text-base font-extrabold text-navy-900 flex items-center gap-2">
-              <i data-lucide="zap" class="w-5 h-5 text-amber-500"></i>
-              التقديم السريع على الوظيفة
-            </h4>
-            <span class="text-xs font-semibold text-emeraldbrand-600 bg-emerald-50 px-3 py-1 rounded-full">يستغرق أقل من دقيقة</span>
-          </div>
-
-          <form id="quick-apply-form" onsubmit="handleQuickApply(event)" class="space-y-4">
-            <input type="hidden" id="qa-job-id" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم بالكامل *</label>
-                <input id="qa-name" type="text" required placeholder="مثال: أحمد محمد علي"
-                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم الموبايل / واتساب *</label>
-                <input id="qa-phone" type="tel" required placeholder="010xxxxxxxx"
-                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">السن *</label>
-                <input id="qa-age" type="number" min="18" max="65" required placeholder="مثال: 26"
-                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">المؤهل الدراسي *</label>
-                <select id="qa-edu" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm">
-                  <option value="مؤهل عالي (بكالوريوس/ليسانس)">مؤهل عالي (بكالوريوس/ليسانس)</option>
-                  <option value="مؤهل فوق متوسط (معهد)">مؤهل فوق متوسط (معهد)</option>
-                  <option value="مؤهل متوسط (دبلوم/ثانوية)">مؤهل متوسط (دبلوم/ثانوية)</option>
-                  <option value="طالب">طالب</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">سنوات الخبرة *</label>
-                <select id="qa-exp" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm">
-                  <option value="بدون خبرة (حديث التخرج)">بدون خبرة (حديث التخرج)</option>
-                  <option value="من 1 إلى 2 سنة">من 1 إلى 2 سنة</option>
-                  <option value="من 3 إلى 5 سنوات">من 3 إلى 5 سنوات</option>
-                  <option value="أكثر من 5 سنوات">أكثر من 5 سنوات</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">منطقة السكن *</label>
-                <input id="qa-area" type="text" required placeholder="مثال: مدينة نصر، القاهرة"
-                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-sm" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">رفع السيرة الذاتية (CV) أو نبذة سريعة</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label class="flex items-center justify-center gap-2 border-2 border-dashed border-slate-300 hover:border-skybrand-500 rounded-xl p-3 cursor-pointer bg-slate-50 transition text-xs font-semibold text-slate-600">
-                  <i data-lucide="upload-cloud" class="w-5 h-5 text-skybrand-600"></i>
-                  <span id="qa-file-label">اختر ملف PDF / Word</span>
-                  <input id="qa-file" type="file" accept=".pdf,.doc,.docx" class="hidden" onchange="updateFileLabel(this)" />
-                </label>
-                <textarea id="qa-note" rows="2" placeholder="أو اكتب نبذة سريعة عن خبرتك..."
-                  class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:border-skybrand-500 focus:bg-white focus:outline-none text-xs"></textarea>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-end gap-3 pt-2">
-              <button type="button" onclick="closeJobModal()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-                إلغاء
-              </button>
-              <button type="submit" class="px-7 py-3 rounded-xl bg-gradient-to-l from-skybrand-600 to-emeraldbrand-600 hover:opacity-95 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                إرسال طلب التقديم
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
+      </form>
     </div>
   </div>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="bg-navy-950 text-slate-300 mt-16 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-skybrand-500 to-emeraldbrand-500 flex items-center justify-center">
-              <i data-lucide="briefcase" class="w-5 h-5 text-white"></i>
-            </div>
-            <span class="text-xl font-extrabold text-white">باب شغل <span class="text-sky-400 text-sm">| BabShoghl</span></span>
-          </div>
-          <p class="text-sm text-slate-400 leading-relaxed max-w-md">
-            منصة توظيف مصرية وعربية تهدف لتسهيل الوصول إلى فرص العمل الحقيقية بسرعة وأمان، وربط الشركات بأفضل الكفاءات في مختلف المحافظات والقطاعات.
-          </p>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-sm mb-4">روابط سريعة</h4>
-          <ul class="space-y-2 text-sm">
-            <li><button onclick="switchView('jobs')" class="hover:text-sky-400 transition">تصفح الوظائف</button></li>
-            <li><button onclick="switchView('companies')" class="hover:text-sky-400 transition">دليل الشركات</button></li>
-            <li><button onclick="switchView('applications')" class="hover:text-sky-400 transition">طلباتي والمحفوظة</button></li>
-            <li><button onclick="switchToEmployerPost()" class="hover:text-sky-400 transition">نشر وظيفة للشركات</button></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-sm mb-4">تواصل معنا</h4>
-          <ul class="space-y-2 text-sm text-slate-400">
-            <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-sky-400"></i> القاهرة، جمهورية مصر العربية</li>
-            <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-sky-400"></i> support@babshoghl.eg</li>
-            <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-sky-400"></i> 0100 000 0000</li>
-          </ul>
-        </div>
+  <!-- Modal: Employer Post Job -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>إضافة إعلان وظيفة</h2>
+        <button class="close-btn" data-close="postModal">إغلاق</button>
       </div>
-      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-        <p>© 2026 جميع الحقوق محفوظة لمنصة باب شغل | BabShoghl</p>
-        <p>نسخة تفاعلية تجريبية جاهزة للتطوير</p>
-      </div>
+      <form id="postForm">
+        <div class="field">
+          <label>المسمى الوظيفي</label>
+          <input id="postTitle" type="text" required />
+        </div>
+        <div class="field">
+          <label>اسم الشركة</label>
+          <input id="postCompany" type="text" required />
+        </div>
+        <div class="field">
+          <label>المنطقة</label>
+          <input id="postArea" type="text" required />
+        </div>
+        <div class="field">
+          <label>نوع الدوام</label>
+          <select id="postType">
+            <option value="دوام كامل">دوام كامل</option>
+            <option value="دوام جزئي">دوام جزئي</option>
+            <option value="عن بُعد">عن بُعد</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>تفاصيل مختصرة</label>
+          <textarea id="postDesc" rows="3" required></textarea>
+        </div>
+        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">
+          حفظ وإرسال للمراجعة عبر واتساب
+        </button>
+      </form>
     </div>
+  </div>
+
+  <footer>
+    باب شغل (BabShoghl) — استقبال الطلبات مباشرة عبر واتساب 01144600259
   </footer>
 
-  <!-- ================= JAVASCRIPT ================= -->
   <script>
-    // Initial Mock Data: Jobs
-    let jobs = [
-      {
-        id: 1,
-        title: "مدير فرع مطعم (Restaurant Branch Manager)",
-        company: "مجموعة مذاق للضيافة",
-        location: "التجمع الخامس",
-        category: "مطاعم وكافيهات",
-        type: "شفتات",
-        experience: "مدير/إشراف",
-        salary: "14,000 - 18,000 ج.م",
-        salaryNumeric: 18000,
-        posted: "منذ ساعتين",
-        desc: "مطلوب مدير فرع ذو خبرة في إدارة سلاسل المطاعم السريعة والكاجوال، للإشراف على الجودة، خدمة العملاء، جداول الشفتات، وتحقيق مستهدفات المبيعات.",
-        reqs: ["خبرة 3 سنوات على الأقل في إدارة المطاعم", "إجادة التعامل مع أنظمة نقاط البيع (POS)", "مهارات قيادة وتنظيم فريق العمل"],
-        benefits: ["تأمينات اجتماعية وصحية", "وجبة يومية + بدل انتقالات", "حوافز شهرية على المبيعات"]
-      },
-      {
-        id: 2,
-        title: "أخصائي موارد بشرية (HR Specialist)",
-        company: "شركة النيل للصناعات الغذائية",
-        location: "مدينة بدر",
-        category: "موارد بشرية",
-        type: "دوام كامل",
-        experience: "متوسط الخبرة",
-        salary: "9,000 - 12,000 ج.م",
-        salaryNumeric: 12000,
-        posted: "منذ 5 ساعات",
-        desc: "نبحث عن أخصائي موارد بشرية متميز للانضمام لفريقنا في مصنع مدينة بدر، مسؤول عن التوظيف، شؤون العاملين، ومتابعة الحضور والانصراف.",
-        reqs: ["بكالوريوس تجارة أو ما يعادلها", "خبرة من 1 إلى 3 سنوات في مجال الـ HR", "إجادة برنامج Excel واللغة الإنجليزية"],
-        benefits: ["باصات لنقل الموظفين من القاهرة", "يومين إجازة أسبوعياً", "زيادات سنوية مجزية"]
-      },
-      {
-        id: 3,
-        title: "مسؤول مبيعات داخل المعرض (Retail Sales)",
-        company: "هوم ستايل للتجهيزات",
-        location: "العبور",
-        category: "مبيعات وتجزئة",
-        type: "دوام كامل",
-        experience: "حديث التخرج",
-        salary: "6,500 - 9,500 ج.م + عمولة",
-        salaryNumeric: 9500,
-        posted: "منذ يوم",
-        desc: "مطلوب شباب وبنات للعمل في مبيعات المعرض بمدينة العبور، استقبال العملاء، شرح مواصفات المنتجات، وإتمام عمليات البيع باحترافية.",
-        reqs: ["مؤهل عالي أو متوسط", "لباقة في الحديث ومظهر حسن", "الالتزام بمواعيد العمل"],
-        benefits: ["عمولات تصاعدية بدون حد أقصى", "تدريب مدفوع الأجر", "فرص سريعة للترقي"]
-      },
-      {
-        id: 4,
-        title: "مطور واجهات أمامية (Frontend Developer)",
-        company: "تك ويف للحلول الرقمية",
-        location: "عن بُعد",
-        category: "تكنولوجيا معلومات",
-        type: "عمل عن بُعد",
-        experience: "متوسط الخبرة",
-        salary: "20,000 - 30,000 ج.م",
-        salaryNumeric: 30000,
-        posted: "منذ يومين",
-        desc: "نبحث عن مطور React / Tailwind CSS لبناء منصات ويب سريعة ومتجاوبة باللغة العربية والإنجليزية ضمن فريق عمل مرن.",
-        reqs: ["خبرة قوية في JavaScript و React", "إتقان Tailwind CSS والتصميم المتجاوب", "القدرة على العمل عن بُعد والتواصل الفعال"],
-        benefits: ["عمل مرن من المنزل بالكامل", "تأمين طبي خاص", "ميزانية سنوية للتطوير والكورسات"]
-      },
-      {
-        id: 5,
-        title: "محاسب مالي ومراجعة",
-        company: "الأهرام للتجارة والتوزيع",
-        location: "الجيزة",
-        category: "محاسبة",
-        type: "دوام كامل",
-        experience: "متوسط الخبرة",
-        salary: "8,000 - 11,000 ج.م",
-        salaryNumeric: 11000,
-        posted: "منذ 3 أيام",
-        desc: "تسجيل القيود اليومية، مطابقة الحسابات البنكية وحسابات الموردين، وإعداد التقارير المالية الشهرية بدقة عالية.",
-        reqs: ["بكالوريوس تجارة قسم محاسبة", "خبرة سنتين في المحاسبة المالية", "إجادة العمل على برامج ERP"],
-        benefits: ["تأمين اجتماعي وصحي", "مواعيد عمل ثابتة", "مكافآت نصف سنوية"]
-      },
-      {
-        id: 6,
-        title: "مشرف تشغيل ومخازن (Operations Supervisor)",
-        company: "لوجستك إكسبرس مصر",
-        location: "العاشر من رمضان",
-        category: "تشغيل وعمليات",
-        type: "شفتات",
-        experience: "مدير/إشراف",
-        salary: "11,000 - 15,000 ج.م",
-        salaryNumeric: 15000,
-        posted: "منذ 3 أيام",
-        desc: "متابعة حركة الشحن والاستلام، تنظيم المخزن، وضمان سرعة تجهيز الطلبات وفقاً لمعايير السلامة والجودة.",
-        reqs: ["خبرة 3 سنوات في التشغيل أو المخازن", "قدرة على إدارة الفنيين والسائقين", "إجادة التعامل مع الجداول والتقارير"],
-        benefits: ["مواصلات مؤمنة", "بدل وجبة وسكن للمغتربين", "تأمين طبي شامل"]
-      },
-      {
-        id: 7,
-        title: "باريستا ومعد مشروبات (Part-Time)",
-        company: "كافيه بينز آند روستر",
-        location: "القاهرة",
-        category: "مطاعم وكافيهات",
-        type: "دوام جزئي",
-        experience: "حديث التخرج",
-        salary: "4,500 - 6,000 ج.م + تيبس",
-        salaryNumeric: 6000,
-        posted: "منذ 4 أيام",
-        desc: "فرصة ممتازة للطلاب وحديثي التخرج للعمل بدوام جزئي في تحضير القهوة المختصة والمشروبات الباردة بأجواء عمل شابة ومميزة.",
-        reqs: ["شغف بمجال القهوة والضيافة", "القدرة على العمل ضمن فريق", "المرونة في مواعيد الشفت المسائي"],
-        benefits: ["تيبس مجزي يومياً", "ساعات عمل مرنة للطلاب", "تدريب احترافي على آلات الإسبريسو"]
-      },
-      {
-        id: 8,
-        title: "مندوب مبيعات خارجية",
-        company: "سمارت تليكوم للتوزيع",
-        location: "الإسكندرية",
-        category: "مبيعات وتجزئة",
-        type: "دوام كامل",
-        experience: "حديث التخرج",
-        salary: "7,000 ج.م + عمولة + بدل انتقال",
-        salaryNumeric: 7000,
-        posted: "منذ 5 أيام",
-        desc: "زيارة العملاء والتجار في نطاق الإسكندرية، الترويج للعروض الجديدة، وتوسيع قاعدة العملاء في المنطقة المحددة.",
-        reqs: ["مهارات تفاوض وإقناع ممتازة", "معرفة جيدة بمناطق الإسكندرية", "الجدية والالتزام"],
-        benefits: ["خط تليفون مفتوح + بدل انتقالات", "عمولات شهرية ممتازة", "تأمين اجتماعي من اليوم الأول"]
-      }
-    ];
+    const WHATSAPP_NUMBER = "201144600259";
+    const STORAGE_KEY = "babshoghl_jobs_v1";
 
-    // State
-    let savedJobIds = new Set([1, 4]);
-    let applications = [
+    const defaultJobs = [
       {
-        id: 101,
-        jobId: 2,
-        jobTitle: "أخصائي موارد بشرية (HR Specialist)",
-        company: "شركة النيل للصناعات الغذائية",
-        applicantName: "محمود السيد",
-        phone: "01023456789",
-        age: "27",
-        edu: "مؤهل عالي (بكالوريوس/ليسانس)",
-        exp: "من 1 إلى 2 سنة",
+        title: "أخصائي موارد بشرية",
+        company: "شركة فاتيز",
+        area: "التجمع الثالث",
+        type: "دوام كامل",
+        desc: "إدارة ملفات العاملين، التعيينات، ومتابعة الحضور والانصراف."
+      },
+      {
+        title: "كاشير / خدمة عملاء",
+        company: "سمايل للحلويات",
         area: "مدينة بدر",
-        fileName: "Mahmoud_HR_CV.pdf",
-        note: "لدي خبرة سنتين في شؤون العاملين والتوظيف الميداني.",
-        date: "27 ديسمبر 2026",
-        status: "مقبول للمقابلة" // قيد المراجعة | مقبول للمقابلة | مرفوض
+        type: "دوام كامل",
+        desc: "استقبال العملاء، محاسبة الطلبات، والحفاظ على جودة الخدمة."
+      },
+      {
+        title: "مندوب مبيعات ميداني",
+        company: "مجموعة العبور التجارية",
+        area: "العبور",
+        type: "دوام كامل",
+        desc: "متابعة العملاء الحاليين وفتح حسابات جديدة في المنطقة."
       }
     ];
 
-    let currentRole = 'seeker'; // 'seeker' | 'employer'
-    let currentView = 'jobs';
-
-    // Helpers
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = type === 'success'
-        ? 'bg-navy-900 border-emeraldbrand-500 text-white'
-        : type === 'info'
-        ? 'bg-navy-900 border-skybrand-500 text-white'
-        : 'bg-red-700 border-red-400 text-white';
-
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border-r-4 shadow-xl text-sm font-semibold fade-in ${colors}`;
-      toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-5 h-5 shrink-0 text-emerald-400"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      lucide.createIcons();
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    function getStatusBadge(status) {
-      if (status === 'مقبول للمقابلة') {
-        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emeraldbrand-600 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emeraldbrand-500"></span>${status}</span>`;
-      }
-      if (status === 'مرفوض') {
-        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-600 border border-red-200"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>${status}</span>`;
-      }
-      return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${status}</span>`;
-    }
-
-    // Navigation & Role
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    function switchView(view) {
-      currentView = view;
-      ['jobs', 'companies', 'applications', 'employer'].forEach(v => {
-        document.getElementById(`view-${v}`).classList.add('hidden');
-      });
-      document.getElementById(`view-${view}`).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
-        const isActive = btn.dataset.nav === view;
-        btn.classList.toggle('bg-white/15', isActive);
-        btn.classList.toggle('text-sky-300', isActive);
-        btn.classList.toggle('text-slate-200', !isActive);
-      });
-
-      if (view === 'jobs') renderJobs();
-      if (view === 'companies') renderCompanies();
-      if (view === 'applications') renderApplicationsView();
-      if (view === 'employer') renderEmployerPortal();
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      lucide.createIcons();
-    }
-
-    function toggleRole() {
-      currentRole = currentRole === 'seeker' ? 'employer' : 'seeker';
-      const label = document.getElementById('role-label');
-      const dot = document.getElementById('role-dot');
-
-      if (currentRole === 'employer') {
-        label.textContent = 'وضع: صاحب عمل / شركة';
-        dot.classList.replace('bg-emeraldbrand-500', 'bg-sky-400');
-        switchView('employer');
-        showToast('تم التبديل إلى وضع صاحب العمل / الشركات', 'info');
-      } else {
-        label.textContent = 'وضع: باحث عن عمل';
-        dot.classList.replace('bg-sky-400', 'bg-emeraldbrand-500');
-        switchView('jobs');
-        showToast('تم التبديل إلى وضع الباحث عن عمل', 'info');
+    function loadJobs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) && saved.length ? saved : defaultJobs;
+      } catch {
+        return defaultJobs;
       }
     }
 
-    function switchToEmployerPost() {
-      currentRole = 'employer';
-      document.getElementById('role-label').textContent = 'وضع: صاحب عمل / شركة';
-      document.getElementById('role-dot').classList.replace('bg-emeraldbrand-500', 'bg-sky-400');
-      switchView('employer');
+    let jobs = loadJobs();
+
+    function saveJobs() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
     }
 
-    function scrollToJobs() {
-      document.getElementById('jobs-anchor').scrollIntoView({ behavior: 'smooth' });
-      renderJobs();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function quickFilter(category) {
-      document.getElementById('search-category').value = category;
-      scrollToJobs();
-    }
-
-    function resetFilters() {
-      document.getElementById('search-keyword').value = '';
-      document.getElementById('search-location').value = '';
-      document.getElementById('search-category').value = '';
-      document.querySelectorAll('.filter-type, .filter-exp').forEach(cb => cb.checked = false);
-      renderJobs();
-    }
-
-    // Update Nav Badges
-    function updateCounts() {
-      const appCount = applications.length;
-      document.getElementById('nav-apps-count').textContent = appCount;
-      document.getElementById('nav-apps-count-mobile').textContent = appCount;
-      document.getElementById('hero-total-jobs').textContent = jobs.length;
-    }
-
-    // Render Jobs Feed
     function renderJobs() {
-      updateCounts();
-      const keyword = document.getElementById('search-keyword').value.trim().toLowerCase();
-      const location = document.getElementById('search-location').value;
-      const category = document.getElementById('search-category').value;
-      const sortBy = document.getElementById('sort-jobs').value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const area = document.getElementById("areaFilter").value;
+      const grid = document.getElementById("jobsGrid");
 
-      const selectedTypes = Array.from(document.querySelectorAll('.filter-type:checked')).map(el => el.value);
-      const selectedExps = Array.from(document.querySelectorAll('.filter-exp:checked')).map(el => el.value);
-
-      let filtered = jobs.filter(job => {
-        const matchKey = !keyword ||
-          job.title.toLowerCase().includes(keyword) ||
-          job.company.toLowerCase().includes(keyword) ||
-          job.desc.toLowerCase().includes(keyword);
-        const matchLoc = !location || job.location === location;
-        const matchCat = !category || job.category === category;
-        const matchType = selectedTypes.length === 0 || selectedTypes.includes(job.type);
-        const matchExp = selectedExps.length === 0 || selectedExps.includes(job.experience);
-        return matchKey && matchLoc && matchCat && matchType && matchExp;
+      const filtered = jobs.filter(j => {
+        const matchesQuery = !q ||
+          j.title.toLowerCase().includes(q) ||
+          j.company.toLowerCase().includes(q) ||
+          j.desc.toLowerCase().includes(q);
+        const matchesArea = !area || j.area === area;
+        return matchesQuery && matchesArea;
       });
 
-      if (sortBy === 'salary') {
-        filtered.sort((a, b) => (b.salaryNumeric || 0) - (a.salaryNumeric || 0));
-      }
-
-      document.getElementById('results-count').textContent = filtered.length;
-      const list = document.getElementById('jobs-list');
-
-      if (filtered.length === 0) {
-        list.innerHTML = `
-          <div class="bg-white rounded-3xl p-10 text-center border border-slate-200">
-            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-              <i data-lucide="search-x" class="w-8 h-8"></i>
-            </div>
-            <h3 class="font-extrabold text-navy-900 text-lg mb-1">لا توجد وظائف مطابقة لبحثك حالياً</h3>
-            <p class="text-sm text-slate-500 mb-5">جرب تغيير كلمات البحث أو إزالة بعض الفلاتر الجانبية.</p>
-            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-skybrand-600 text-white text-sm font-bold hover:bg-skybrand-500 transition">عرض جميع الوظائف</button>
-          </div>
-        `;
-        lucide.createIcons();
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="job-card"><p class="company">لا توجد وظائف مطابقة للبحث حالياً.</p></div>`;
         return;
       }
 
-      list.innerHTML = filtered.map(job => {
-        const isSaved = savedJobIds.has(job.id);
-        const alreadyApplied = applications.some(a => a.jobId === job.id);
-        const initials = job.company.slice(0, 2);
-
-        return `
-          <article class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-skybrand-500/40 transition group">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div class="flex items-start gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy-900 to-sky-800 text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm">
-                  ${initials}
-                </div>
-                <div>
-                  <div class="flex flex-wrap items-center gap-2 mb-1">
-                    <button onclick="openJobModal(${job.id})" class="text-lg font-extrabold text-navy-900 group-hover:text-skybrand-600 transition text-right">
-                      ${job.title}
-                    </button>
-                    ${alreadyApplied ? `<span class="text-[11px] font-bold bg-emerald-50 text-emeraldbrand-600 border border-emerald-200 px-2.5 py-0.5 rounded-full">تم التقديم</span>` : ''}
-                  </div>
-                  <p class="text-sm font-bold text-slate-700">${job.company}</p>
-                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2 text-xs text-slate-500 font-semibold">
-                    <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-skybrand-600"></i> ${job.location}</span>
-                    <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> ${job.posted}</span>
-                    <span class="flex items-center gap-1 text-emeraldbrand-600"><i data-lucide="banknote" class="w-3.5 h-3.5"></i> ${job.salary}</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Save Button -->
-              <button onclick="toggleSaveJob(${job.id})" title="حفظ الوظيفة"
-                class="self-end sm:self-start p-2.5 rounded-xl border transition ${isSaved ? 'bg-amber-50 border-amber-200 text-amber-600' : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-navy-900'}">
-                <i data-lucide="bookmark" class="w-5 h-5 ${isSaved ? 'fill-amber-500' : ''}"></i>
-              </button>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex flex-wrap gap-2 mt-4">
-              <span class="px-3 py-1 rounded-full bg-sky-50 text-skybrand-600 text-xs font-bold">${job.category}</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${job.type}</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${job.experience}</span>
-            </div>
-
-            <!-- Brief Requirements -->
-            <p class="text-xs sm:text-sm text-slate-600 mt-3.5 line-clamp-2 leading-relaxed">${job.desc}</p>
-
-            <!-- Card Footer -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-100">
-              <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-500">
-                ${(job.reqs || []).slice(0, 2).map(r => `<span class="bg-slate-50 border border-slate-200/70 px-2.5 py-1 rounded-lg">${r}</span>`).join('')}
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openJobModal(${job.id})" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-skybrand-600 text-white text-xs sm:text-sm font-bold transition shadow-sm flex items-center justify-center gap-1.5">
-                  <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
-                  تقديم سريع
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      lucide.createIcons();
-    }
-
-    function toggleSaveJob(jobId) {
-      if (savedJobIds.has(jobId)) {
-        savedJobIds.delete(jobId);
-        showToast('تم إزالة الوظيفة من المحفوظة', 'info');
-      } else {
-        savedJobIds.add(jobId);
-        showToast('تم حفظ الوظيفة في قائمة "طلباتي والمحفوظة"');
-      }
-      renderJobs();
-      if (currentView === 'applications') renderApplicationsView();
-    }
-
-    // Modal Functions
-    function openJobModal(jobId) {
-      const job = jobs.find(j => j.id === jobId);
-      if (!job) return;
-
-      document.getElementById('qa-job-id').value = job.id;
-      document.getElementById('modal-company-avatar').textContent = job.company.slice(0, 2);
-      document.getElementById('modal-job-title').textContent = job.title;
-      document.getElementById('modal-company-name').textContent = `${job.company} • ${job.location}`;
-      document.getElementById('modal-job-desc').textContent = job.desc;
-
-      document.getElementById('modal-meta-tags').innerHTML = `
-        <span class="px-3 py-1.5 rounded-xl bg-sky-50 text-skybrand-600 text-xs font-bold">${job.category}</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">${job.type}</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">${job.experience}</span>
-        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emeraldbrand-600 text-xs font-bold">${job.salary}</span>
-      `;
-
-      document.getElementById('modal-job-reqs').innerHTML = (job.reqs || []).map(r => `<li>${r}</li>`).join('');
-      document.getElementById('modal-job-benefits').innerHTML = (job.benefits || ['تأمينات اجتماعية', 'بيئة عمل مستقرة']).map(b => `<li>${b}</li>`).join('');
-
-      document.getElementById('quick-apply-form').reset();
-      document.getElementById('qa-job-id').value = job.id;
-      document.getElementById('qa-file-label').textContent = 'اختر ملف PDF / Word';
-
-      const modal = document.getElementById('job-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeJobModal() {
-      const modal = document.getElementById('job-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function updateFileLabel(input) {
-      const label = document.getElementById('qa-file-label');
-      label.textContent = input.files && input.files[0] ? input.files[0].name : 'اختر ملف PDF / Word';
-    }
-
-    // Handle Quick Apply Submit
-    function handleQuickApply(e) {
-      e.preventDefault();
-      const jobId = parseInt(document.getElementById('qa-job-id').value, 10);
-      const job = jobs.find(j => j.id === jobId);
-      if (!job) return;
-
-      const fileInput = document.getElementById('qa-file');
-      const fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : 'لم يتم إرفاق ملف';
-
-      const newApp = {
-        id: Date.now(),
-        jobId: job.id,
-        jobTitle: job.title,
-        company: job.company,
-        applicantName: document.getElementById('qa-name').value.trim(),
-        phone: document.getElementById('qa-phone').value.trim(),
-        age: document.getElementById('qa-age').value.trim(),
-        edu: document.getElementById('qa-edu').value,
-        exp: document.getElementById('qa-exp').value,
-        area: document.getElementById('qa-area').value.trim(),
-        fileName,
-        note: document.getElementById('qa-note').value.trim(),
-        date: 'اليوم',
-        status: 'قيد المراجعة'
-      };
-
-      applications.unshift(newApp);
-      closeJobModal();
-      updateCounts();
-      renderJobs();
-      showToast(`تم إرسال طلبك بنجاح على وظيفة "${job.title}"! تمت إضافتها إلى تبويب طلباتي.`);
-    }
-
-    // Companies View
-    function renderCompanies() {
-      const uniqueCompanies = {};
-      jobs.forEach(j => {
-        if (!uniqueCompanies[j.company]) {
-          uniqueCompanies[j.company] = {
-            name: j.company,
-            category: j.category,
-            location: j.location,
-            count: 0
-          };
-        }
-        uniqueCompanies[j.company].count++;
-      });
-
-      const grid = document.getElementById('companies-grid');
-      grid.innerHTML = Object.values(uniqueCompanies).map(comp => `
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+      grid.innerHTML = filtered.map((job, idx) => `
+        <article class="job-card">
           <div>
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy-900 to-skybrand-600 text-white font-extrabold text-xl flex items-center justify-center">
-                ${comp.name.slice(0, 2)}
-              </div>
-              <div>
-                <h3 class="font-extrabold text-navy-900 text-base">${comp.name}</h3>
-                <p class="text-xs text-slate-500 font-semibold">${comp.category}</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-4 text-xs text-slate-600 font-semibold mb-5">
-              <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-skybrand-600"></i> ${comp.location}</span>
-              <span class="flex items-center gap-1 text-emeraldbrand-600"><i data-lucide="briefcase" class="w-3.5 h-3.5"></i> ${comp.count} وظيفة متاحة</span>
+            <div class="company">${escapeHtml(job.company)}</div>
+            <h3 class="job-title">${escapeHtml(job.title)}</h3>
+            <p style="margin:0;color:#334155;font-size:14px;">${escapeHtml(job.desc)}</p>
+            <div class="meta">
+              <span class="tag">${escapeHtml(job.area)}</span>
+              <span class="tag">${escapeHtml(job.type)}</span>
             </div>
           </div>
-          <button onclick="filterByCompany('${comp.name.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 font-bold text-xs transition">
-            عرض وظائف الشركة
-          </button>
-        </div>
-      `).join('');
-      lucide.createIcons();
+          <button class="btn-wa" onclick="openApply(${idx})">قدّم الآن عبر واتساب</button>
+        </article>
+      `).join("");
     }
 
-    function filterByCompany(companyName) {
-      resetFilters();
-      document.getElementById('search-keyword').value = companyName;
-      switchView('jobs');
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
     }
 
-    // Applications View
-    function switchAppsTab(tab) {
-      const isApplied = tab === 'applied';
-      document.getElementById('apps-content-applied').classList.toggle('hidden', !isApplied);
-      document.getElementById('apps-content-saved').classList.toggle('hidden', isApplied);
-
-      const btnA = document.getElementById('tab-btn-applied');
-      const btnS = document.getElementById('tab-btn-saved');
-
-      btnA.className = `px-5 py-3 text-sm font-bold border-b-2 transition ${isApplied ? 'border-skybrand-600 text-skybrand-600' : 'border-transparent text-slate-500 hover:text-navy-900'}`;
-      btnS.className = `px-5 py-3 text-sm font-bold border-b-2 transition ${!isApplied ? 'border-skybrand-600 text-skybrand-600' : 'border-transparent text-slate-500 hover:text-navy-900'}`;
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
-    function renderApplicationsView() {
-      updateCounts();
-      document.getElementById('stat-applied').textContent = applications.length;
-      document.getElementById('stat-interview').textContent = applications.filter(a => a.status === 'مقبول للمقابلة').length;
-      document.getElementById('stat-saved').textContent = savedJobIds.size;
+    window.openApply = function(index) {
+      const job = jobs[index] || {};
+      document.getElementById("applyJobTitle").value = job.title || "";
+      document.getElementById("applyCompany").value = job.company || "";
+      document.getElementById("applyArea").value = job.area || "";
+      openModal("applyModal");
+    };
 
-      // Applied list
-      const appliedContainer = document.getElementById('apps-content-applied');
-      if (applications.length === 0) {
-        appliedContainer.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-200 text-slate-500 text-sm">لم تقم بالتقديم على أي وظيفة بعد.</div>`;
-      } else {
-        appliedContainer.innerHTML = applications.map(app => `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2.5 mb-1">
-                <h4 class="font-extrabold text-navy-900 text-base">${app.jobTitle}</h4>
-                ${getStatusBadge(app.status)}
-              </div>
-              <p class="text-xs font-semibold text-slate-600">${app.company} • تاريخ التقديم: ${app.date}</p>
-              <p class="text-xs text-slate-500 mt-1.5">المتقدم: <strong>${app.applicantName}</strong> | واتساب: ${app.phone} | السيرة الذاتية: ${app.fileName}</p>
-            </div>
-            <button onclick="openJobModal(${app.jobId})" class="self-start sm:self-center px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">
-              تفاصيل الوظيفة
-            </button>
-          </div>
-        `).join('');
-      }
-
-      // Saved list
-      const savedContainer = document.getElementById('apps-content-saved');
-      const savedJobs = jobs.filter(j => savedJobIds.has(j.id));
-      if (savedJobs.length === 0) {
-        savedContainer.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-200 text-slate-500 text-sm">لا توجد وظائف محفوظة حالياً.</div>`;
-      } else {
-        savedContainer.innerHTML = savedJobs.map(job => `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h4 class="font-extrabold text-navy-900 text-base">${job.title}</h4>
-              <p class="text-xs font-semibold text-slate-600 mt-0.5">${job.company} • ${job.location} • <span class="text-emeraldbrand-600">${job.salary}</span></p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="toggleSaveJob(${job.id})" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">إزالة</button>
-              <button onclick="openJobModal(${job.id})" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-skybrand-600 text-white text-xs font-bold transition">تقديم سريع</button>
-            </div>
-          </div>
-        `).join('');
-      }
-      lucide.createIcons();
-    }
-
-    // Employer Portal Functions
-    function handlePostJob(e) {
-      e.preventDefault();
-      const salaryText = document.getElementById('pj-salary').value.trim();
-      const numericMatch = salaryText.replace(/,/g, '').match(/\d+/g);
-      const maxSalary = numericMatch ? Math.max(...numericMatch.map(Number)) : 0;
-
-      const newJob = {
-        id: Date.now(),
-        title: document.getElementById('pj-title').value.trim(),
-        company: document.getElementById('pj-company').value.trim(),
-        category: document.getElementById('pj-category').value,
-        location: document.getElementById('pj-location').value,
-        type: document.getElementById('pj-type').value,
-        experience: document.getElementById('pj-exp').value,
-        salary: salaryText,
-        salaryNumeric: maxSalary,
-        posted: 'الآن',
-        desc: document.getElementById('pj-desc').value.trim(),
-        reqs: ['الالتزام والجدية في العمل', 'مهارات تواصل جيدة'],
-        benefits: ['تأمينات اجتماعية', 'فرصة للنمو الوظيفي']
-      };
-
-      jobs.unshift(newJob);
-      document.getElementById('post-job-form').reset();
-      updateCounts();
-      renderEmployerPortal();
-      showToast(`تم نشر وظيفة "${newJob.title}" بنجاح وظهرت الآن في قائمة الوظائف الرئيسية!`);
-    }
-
-    function updateApplicantStatus(appId, newStatus) {
-      const app = applications.find(a => a.id === appId);
-      if (app) {
-        app.status = newStatus;
-        renderEmployerPortal();
-        showToast(`تم تحديث حالة "${app.applicantName}" إلى: ${newStatus}`, 'info');
-      }
-    }
-
-    function renderEmployerPortal() {
-      document.getElementById('emp-stat-jobs').textContent = jobs.length;
-      document.getElementById('emp-stat-applicants').textContent = applications.length;
-
-      const list = document.getElementById('employer-applicants-list');
-      if (applications.length === 0) {
-        list.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">لا توجد طلبات تقديم حالياً.</div>`;
-        return;
-      }
-
-      list.innerHTML = applications.map(app => `
-        <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-            <div>
-              <h4 class="font-extrabold text-navy-900 text-sm sm:text-base">${app.applicantName}</h4>
-              <p class="text-xs font-bold text-skybrand-600">${app.jobTitle}</p>
-            </div>
-            ${getStatusBadge(app.status)}
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-100">
-            <div><span class="text-slate-400 block">الموبايل:</span><strong>${app.phone}</strong></div>
-            <div><span class="text-slate-400 block">السن:</span><strong>${app.age} سنة</strong></div>
-            <div><span class="text-slate-400 block">الخبرة:</span><strong>${app.exp}</strong></div>
-            <div><span class="text-slate-400 block">السكن:</span><strong>${app.area}</strong></div>
-          </div>
-          ${app.note ? `<p class="text-xs text-slate-600 bg-white/80 px-3 py-2 rounded-lg border border-slate-100"><strong>نبذة:</strong> ${app.note}</p>` : ''}
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span class="text-[11px] text-slate-500 flex items-center gap-1"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i> ${app.fileName}</span>
-            <div class="flex flex-wrap gap-1.5">
-              <button onclick="updateApplicantStatus(${app.id}, 'قيد المراجعة')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition">قيد المراجعة</button>
-              <button onclick="updateApplicantStatus(${app.id}, 'مقبول للمقابلة')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emeraldbrand-600 border border-emerald-200 transition">مقبول للمقابلة</button>
-              <button onclick="updateApplicantStatus(${app.id}, 'مرفوض')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition">مرفوض</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      lucide.createIcons();
-    }
-
-    // Initialize App
-    window.addEventListener('DOMContentLoaded', () => {
-      switchView('jobs');
-      lucide.createIcons();
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
     });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    document.getElementById("openQuickApplyBtn").addEventListener("click", () => {
+      document.getElementById("applyForm").reset();
+      openModal("applyModal");
+    });
+
+    document.getElementById("openPostBtn").addEventListener("click", () => {
+      document.getElementById("postForm").reset();
+      openModal("postModal");
+    });
+
+    function sendWhatsApp(lines) {
+      const text = encodeURIComponent(lines.join("\n"));
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("applyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lines = [
+        "طلب تقديم جديد — باب شغل (BabShoghl)",
+        "----------------------------------",
+        `المسمى الوظيفى: ${document.getElementById("applyJobTitle").value.trim()}`,
+        `الشركة: ${document.getElementById("applyCompany").value.trim()}`,
+        `الاسم بالكامل: ${document.getElementById("applyName").value.trim()}`,
+        `الهاتف: ${document.getElementById("applyPhone").value.trim()}`,
+        `العمر: ${document.getElementById("applyAge").value.trim()}`,
+        `المؤهل العلمى: ${document.getElementById("applyQual").value.trim()}`,
+        `المنطقة: ${document.getElementById("applyArea").value.trim()}`,
+        `الخبرة: ${document.getElementById("applyExp").value.trim() || "غير مذكور"}`,
+        `ملاحظات: ${document.getElementById("applyNotes").value.trim() || "لا يوجد"}`
+      ];
+      sendWhatsApp(lines);
+      closeModal("applyModal");
+    });
+
+    document.getElementById("postForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newJob = {
+        title: document.getElementById("postTitle").value.trim(),
+        company: document.getElementById("postCompany").value.trim(),
+        area: document.getElementById("postArea").value.trim(),
+        type: document.getElementById("postType").value,
+        desc: document.getElementById("postDesc").value.trim()
+      };
+      jobs.unshift(newJob);
+      saveJobs();
+      renderJobs();
+
+      sendWhatsApp([
+        "إعلان وظيفة جديد — باب شغل (BabShoghl)",
+        "----------------------------------",
+        `المسمى الوظيفى: ${newJob.title}`,
+        `الشركة: ${newJob.company}`,
+        `المنطقة: ${newJob.area}`,
+        `نوع الدوام: ${newJob.type}`,
+        `التفاصيل: ${newJob.desc}`
+      ]);
+      closeModal("postModal");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["المسمى الوظيفى", "الشركة", "المنطقة", "نوع الدوام", "التفاصيل"];
+      const rows = jobs.map(j => [j.title, j.company, j.area, j.type, j.desc]);
+      const csv = "\uFEFF" + [headers, ...rows]
+        .map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "babshoghl-jobs.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderJobs);
+    document.getElementById("areaFilter").addEventListener("change", renderJobs);
+
+    renderJobs();
   </script>
 </body>
 </html>
