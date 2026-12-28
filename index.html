@@ -13,6 +13,7 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --wa: #25d366;
+      --danger: #dc2626;
       --border: #e2e8f0;
       --radius: 14px;
     }
@@ -29,7 +30,7 @@
       color: #fff;
       padding: 28px 16px;
     }
-    .container { max-width: 1020px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -43,7 +44,7 @@
     button {
       border: 0;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -53,6 +54,10 @@
     }
     .btn-primary { background: #fff; color: var(--primary-dark); }
     .btn-wa { background: var(--wa); color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 12px; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+
     .filters {
       margin: -22px auto 20px;
       background: var(--card);
@@ -75,9 +80,9 @@
     }
     .jobs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 14px;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
     .empty-box {
       grid-column: 1 / -1;
@@ -102,6 +107,54 @@
     .company { color: var(--primary-dark); font-weight: 700; font-size: 14px; }
     .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
     .tag { background: #f1f5f9; padding: 4px 10px; border-radius: 999px; }
+
+    .admin-panel {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+    .admin-panel.open { display: block; }
+    .admin-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .code-box {
+      width: 100%;
+      min-height: 120px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+      background: #f8fafc;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -141,6 +194,7 @@
       font-size: 13px;
       margin-bottom: 12px;
     }
+    .status-msg { font-size: 13px; color: var(--primary-dark); font-weight: 700; margin-top: 8px; }
     footer {
       text-align: center;
       color: var(--muted);
@@ -154,11 +208,12 @@
     <div class="container top-bar">
       <div class="brand">
         <h1>باب شغل — BabShoghl</h1>
-        <p>منصة توظيف سريعة في مصر — نشر الوظائف يتم بعد مراجعة الإدارة</p>
+        <p>منصة توظيف سريعة في مصر — نشر الوظائف يتم بعد موافقة الإدارة</p>
       </div>
       <div class="actions">
-        <button class="btn-primary" id="openPostBtn">اطلب نشر وظيفة (للمراجعة)</button>
+        <button class="btn-primary" id="openPostBtn">اطلب نشر وظيفة</button>
         <button class="btn-wa" id="openQuickApplyBtn">تقديم سريع واتساب</button>
+        <button class="btn-dark" id="adminToggleBtn">دخول الأدمن</button>
       </div>
     </div>
   </header>
@@ -174,6 +229,42 @@
         <option value="مدينة نصر">مدينة نصر</option>
         <option value="المعادي">المعادي</option>
       </select>
+    </section>
+
+    <!-- Admin Panel (PIN Protected) -->
+    <section class="admin-panel" id="adminPanel" aria-label="لوحة تحكم الأدمن">
+      <div class="admin-head">
+        <div>
+          <h2 style="margin:0;">لوحة تحكم الأدمن — إضافة وظيفة مانيوال</h2>
+          <div style="font-size:13px;color:var(--muted);">أضف الوظائف المعتمدة ثم انسخ سطر APPROVED_JOBS وضعه في GitHub لتظهر للجميع.</div>
+        </div>
+        <button class="btn-outline" id="lockAdminBtn">خروج من الأدمن</button>
+      </div>
+
+      <form id="adminAddJobForm">
+        <div class="admin-grid">
+          <input id="adminTitle" type="text" placeholder="المسمى الوظيفي" required />
+          <input id="adminCompany" type="text" placeholder="اسم الشركة" required />
+          <input id="adminArea" type="text" placeholder="المنطقة (مثال: مدينة بدر)" required />
+          <select id="adminType">
+            <option value="دوام كامل">دوام كامل</option>
+            <option value="دوام جزئي">دوام جزئي</option>
+            <option value="عن بُعد">عن بُعد</option>
+          </select>
+        </div>
+        <div style="margin-top:10px;">
+          <textarea id="adminDesc" rows="2" placeholder="تفاصيل مختصرة للوظيفة..." required></textarea>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-wa" type="submit">+ إضافة للقائمة</button>
+          <button class="btn-outline" type="button" id="copyCodeBtn">نسخ سطر APPROVED_JOBS جاهز</button>
+          <button class="btn-outline" type="button" id="downloadJsonBtn">تحميل jobs.json</button>
+        </div>
+        <div class="status-msg" id="adminStatus"></div>
+      </form>
+
+      <textarea class="code-box" id="approvedCodeBox" readonly></textarea>
+      <div id="adminJobsList"></div>
     </section>
 
     <section class="jobs-grid" id="jobsGrid"></section>
@@ -282,9 +373,12 @@
 
   <script>
     const WHATSAPP_NUMBER = "201144600259";
+    const ADMIN_PIN = "2026"; // غيّر الرقم السري هنا قبل الرفع
 
-    // قائمة الوظائف المعتمدة للنشر فقط (فارغة حالياً لحذف أي وظائف قديمة)
-    const APPROVED_JOBS = [];
+    // الوظائف المعتمدة التي يراها كل الزوار (ابدأها فارغة لحذف أي وظائف قديمة)
+    let APPROVED_JOBS = [];
+
+    let isAdminUnlocked = false;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -293,6 +387,34 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    function buildApprovedCode() {
+      return `const APPROVED_JOBS = ${JSON.stringify(APPROVED_JOBS, null, 2)};`;
+    }
+
+    function renderAdminBox() {
+      document.getElementById("approvedCodeBox").value = buildApprovedCode();
+      const list = document.getElementById("adminJobsList");
+      if (!APPROVED_JOBS.length) {
+        list.innerHTML = `<div style="margin-top:10px;font-size:13px;color:var(--muted);">لا توجد وظائف في القائمة حالياً.</div>`;
+        return;
+      }
+      list.innerHTML = APPROVED_JOBS.map((job, idx) => `
+        <div class="admin-list-item">
+          <div>
+            <strong>${escapeHtml(job.title)}</strong> — ${escapeHtml(job.company)} (${escapeHtml(job.area)})
+          </div>
+          <button class="btn-danger" type="button" onclick="removeJob(${idx})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeJob = function(index) {
+      APPROVED_JOBS.splice(index, 1);
+      renderJobs();
+      renderAdminBox();
+      document.getElementById("adminStatus").textContent = "تم الحذف. انسخ السطر المحدّث واحفظه في GitHub.";
+    };
 
     function renderJobs() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -334,13 +456,8 @@
       `).join("");
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     window.openApply = function(index) {
       const job = APPROVED_JOBS[index] || {};
@@ -353,12 +470,74 @@
     document.querySelectorAll("[data-close]").forEach(btn => {
       btn.addEventListener("click", () => closeModal(btn.dataset.close));
     });
-
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
       backdrop.addEventListener("click", (e) => {
         if (e.target === backdrop) backdrop.classList.remove("open");
       });
     });
+
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+      if (isAdminUnlocked) {
+        document.getElementById("adminPanel").classList.toggle("open");
+        return;
+      }
+      const pin = prompt("أدخل الرقم السري للأدمن:");
+      if (pin === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        document.getElementById("adminPanel").classList.add("open");
+        renderAdminBox();
+      } else if (pin !== null) {
+        alert("الرقم السري غير صحيح.");
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      isAdminUnlocked = false;
+      document.getElementById("adminPanel").classList.remove("open");
+    });
+
+    document.getElementById("adminAddJobForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      APPROVED_JOBS.unshift({
+        title: document.getElementById("adminTitle").value.trim(),
+        company: document.getElementById("adminCompany").value.trim(),
+        area: document.getElementById("adminArea").value.trim(),
+        type: document.getElementById("adminType").value,
+        desc: document.getElementById("adminDesc").value.trim()
+      });
+      e.target.reset();
+      renderJobs();
+      renderAdminBox();
+      document.getElementById("adminStatus").textContent = "تمت الإضافة في المعاينة. انسخ سطر APPROVED_JOBS واحفظه في GitHub لنشره للزوار.";
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      const text = buildApprovedCode();
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("adminStatus").textContent = "تم نسخ سطر APPROVED_JOBS! الصقه مكان السطر القديم في index.html على GitHub.";
+      } catch {
+        const box = document.getElementById("approvedCodeBox");
+        box.select();
+        document.execCommand("copy");
+        document.getElementById("adminStatus").textContent = "تم تحديد/نسخ الكود.";
+      }
+    });
+
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(APPROVED_JOBS, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "jobs.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function sendWhatsApp(lines) {
+      const text = encodeURIComponent(lines.join("\n"));
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+    }
 
     document.getElementById("openQuickApplyBtn").addEventListener("click", () => {
       document.getElementById("applyForm").reset();
@@ -369,11 +548,6 @@
       document.getElementById("postForm").reset();
       openModal("postModal");
     });
-
-    function sendWhatsApp(lines) {
-      const text = encodeURIComponent(lines.join("\n"));
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
-    }
 
     document.getElementById("applyForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -396,26 +570,17 @@
 
     document.getElementById("postForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const newJob = {
-        title: document.getElementById("postTitle").value.trim(),
-        company: document.getElementById("postCompany").value.trim(),
-        area: document.getElementById("postArea").value.trim(),
-        type: document.getElementById("postType").value,
-        contact: document.getElementById("postContact").value.trim(),
-        desc: document.getElementById("postDesc").value.trim()
-      };
-
-      // لا يتم الحفظ أو النشر تلقائياً؛ يُرسل للمراجعة فقط
-      sendWhatsApp([
+      const lines = [
         "طلب مراجعة وموافقة لنشر وظيفة — باب شغل (BabShoghl)",
         "--------------------------------------------------",
-        `المسمى الوظيفى: ${newJob.title}`,
-        `الشركة: ${newJob.company}`,
-        `المنطقة: ${newJob.area}`,
-        `نوع الدوام: ${newJob.type}`,
-        `تواصل الشركة: ${newJob.contact}`,
-        `التفاصيل: ${newJob.desc}`
-      ]);
+        `المسمى الوظيفى: ${document.getElementById("postTitle").value.trim()}`,
+        `الشركة: ${document.getElementById("postCompany").value.trim()}`,
+        `المنطقة: ${document.getElementById("postArea").value.trim()}`,
+        `نوع الدوام: ${document.getElementById("postType").value}`,
+        `تواصل الشركة: ${document.getElementById("postContact").value.trim()}`,
+        `التفاصيل: ${document.getElementById("postDesc").value.trim()}`
+      ];
+      sendWhatsApp(lines);
       closeModal("postModal");
     });
 
