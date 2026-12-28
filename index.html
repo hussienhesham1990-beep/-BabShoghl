@@ -6,201 +6,60 @@
   <title>باب شغل | BabShoghl — وظائف مصر</title>
   <style>
     :root {
-      --bg: #f6f8fa;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --wa: #25d366;
-      --danger: #dc2626;
-      --border: #e2e8f0;
-      --radius: 14px;
+      --bg: #f6f8fa; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --primary: #0f766e; --primary-dark: #115e59; --wa: #25d366;
+      --danger: #dc2626; --warn: #d97706; --border: #e2e8f0; --radius: 14px;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary), #1e293b);
-      color: #fff;
-      padding: 28px 16px;
-    }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, var(--primary), #1e293b); color: #fff; padding: 26px 16px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand h1 { margin: 0; font-size: 28px; }
     .brand p { margin: 4px 0 0; opacity: 0.9; font-size: 14px; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 15px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { border: 0; border-radius: 10px; padding: 10px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-primary { background: #fff; color: var(--primary-dark); }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-dark { background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-warn { background: #fef3c7; color: #92400e; padding: 8px 12px; font-size: 12.5px; }
     .btn-danger { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 12px; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
 
-    .filters {
-      margin: -22px auto 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      background: #fff;
-    }
-    .jobs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-    .empty-box {
-      grid-column: 1 / -1;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      text-align: center;
-      color: var(--muted);
-    }
-    .job-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .job-title { margin: 0 0 6px; font-size: 18px; }
-    .company { color: var(--primary-dark); font-weight: 700; font-size: 14px; }
+    .toolbar { margin: -20px auto 20px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; box-shadow: 0 6px 24px rgba(15,23,42,.06); }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; background: #fff; }
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; }
+    .section-title h2 { margin: 0; font-size: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 26px; }
+    .empty-box { grid-column: 1 / -1; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .top { display: flex; gap: 12px; align-items: center; }
+    .avatar { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); background: #f1f5f9; flex-shrink: 0; }
+    .company-lbl { color: var(--primary-dark); font-weight: 700; font-size: 13.5px; }
     .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
     .tag { background: #f1f5f9; padding: 4px 10px; border-radius: 999px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-top: 4px; }
+    .badge-locked { background: #fef3c7; color: #92400e; }
+    .badge-active { background: #dcfce7; color: #166534; }
+    .phone-box { background: #f8fafc; border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
 
-    .admin-panel {
-      display: none;
-      background: #fff;
-      border: 2px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 28px;
-    }
+    .admin-panel { display: none; background: #fff; border: 2px solid var(--primary); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; }
     .admin-panel.open { display: block; }
-    .admin-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-    }
-    .code-box {
-      width: 100%;
-      min-height: 120px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      direction: ltr;
-      text-align: left;
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-    .admin-list-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 8px;
-      background: #f8fafc;
-    }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .admin-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; background: #f8fafc; }
+    .code-box { width: 100%; min-height: 110px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; direction: ltr; text-align: left; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px; margin-top: 10px; }
+    .status-msg { font-size: 13px; color: var(--primary-dark); font-weight: 700; margin-top: 8px; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .modal { background: #fff; border-radius: var(--radius); width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 22px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-head h2 { margin: 0; font-size: 19px; }
     .close-btn { background: #f1f5f9; color: var(--text); padding: 6px 12px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-    .notice {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #166534;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-    .status-msg { font-size: 13px; color: var(--primary-dark); font-weight: 700; margin-top: 8px; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 24px 16px 40px;
-    }
+    .notice { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 16px 40px; }
   </style>
 </head>
 <body>
@@ -208,20 +67,23 @@
     <div class="container top-bar">
       <div class="brand">
         <h1>باب شغل — BabShoghl</h1>
-        <p>منصة توظيف سريعة في مصر — نشر الوظائف يتم بعد موافقة الإدارة</p>
+        <p>بروفايلات الشركات والباحثين + قفل أرقام المرشحين بباقات + نشر الوظائف بموافقة الإدارة</p>
       </div>
       <div class="actions">
-        <button class="btn-primary" id="openPostBtn">اطلب نشر وظيفة</button>
-        <button class="btn-wa" id="openQuickApplyBtn">تقديم سريع واتساب</button>
+        <button class="btn-primary" id="openCompanyBtn">تسجيل كشركة</button>
+        <button class="btn-primary" id="openCandidateBtn">تسجيل كباحث عن عمل</button>
+        <button class="btn-wa" id="openPostBtn">اطلب نشر وظيفة</button>
+        <button class="btn-outline" id="openPlansBtn">الباقات</button>
         <button class="btn-dark" id="adminToggleBtn">دخول الأدمن</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="filters" aria-label="فلاتر البحث">
-      <input id="searchInput" type="search" placeholder="ابحث بالمسمى الوظيفي أو الشركة..." />
-      <select id="areaFilter">
+    <section class="toolbar" aria-label="أدوات البحث والشركة الحالية">
+      <select id="activeCompanySelect" aria-label="اختر الشركة الحالية"></select>
+      <input id="searchInput" type="search" placeholder="ابحث بالاسم أو المسمى أو الشركة أو المنطقة..." />
+      <select id="areaFilter" aria-label="تصفية حسب المنطقة">
         <option value="">كل المناطق</option>
         <option value="التجمع الثالث">التجمع الثالث</option>
         <option value="مدينة بدر">مدينة بدر</option>
@@ -231,21 +93,21 @@
       </select>
     </section>
 
-    <!-- Admin Panel (PIN Protected) -->
-    <section class="admin-panel" id="adminPanel" aria-label="لوحة تحكم الأدمن">
-      <div class="admin-head">
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="adminPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
         <div>
-          <h2 style="margin:0;">لوحة تحكم الأدمن — إضافة وظيفة مانيوال</h2>
-          <div style="font-size:13px;color:var(--muted);">أضف الوظائف المعتمدة ثم انسخ سطر APPROVED_JOBS وضعه في GitHub لتظهر للجميع.</div>
+          <h2 style="margin:0;">لوحة الأدمن — الوظائف المعتمدة وتفعيل الباقات</h2>
+          <div style="font-size:13px;color:var(--muted);">أضف الوظائف المعتمدة وانسخ APPROVED_JOBS لـ GitHub، وفعّل باقات الشركات بعد الدفع.</div>
         </div>
-        <button class="btn-outline" id="lockAdminBtn">خروج من الأدمن</button>
+        <button class="btn-outline" id="lockAdminBtn">خروج</button>
       </div>
 
       <form id="adminAddJobForm">
         <div class="admin-grid">
           <input id="adminTitle" type="text" placeholder="المسمى الوظيفي" required />
           <input id="adminCompany" type="text" placeholder="اسم الشركة" required />
-          <input id="adminArea" type="text" placeholder="المنطقة (مثال: مدينة بدر)" required />
+          <input id="adminArea" type="text" placeholder="المنطقة" required />
           <select id="adminType">
             <option value="دوام كامل">دوام كامل</option>
             <option value="دوام جزئي">دوام جزئي</option>
@@ -255,9 +117,9 @@
         <div style="margin-top:10px;">
           <textarea id="adminDesc" rows="2" placeholder="تفاصيل مختصرة للوظيفة..." required></textarea>
         </div>
-        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn-wa" type="submit">+ إضافة للقائمة</button>
-          <button class="btn-outline" type="button" id="copyCodeBtn">نسخ سطر APPROVED_JOBS جاهز</button>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-wa" type="submit">+ إضافة وظيفة معتمدة</button>
+          <button class="btn-outline" type="button" id="copyCodeBtn">نسخ APPROVED_JOBS</button>
           <button class="btn-outline" type="button" id="downloadJsonBtn">تحميل jobs.json</button>
         </div>
         <div class="status-msg" id="adminStatus"></div>
@@ -265,85 +127,61 @@
 
       <textarea class="code-box" id="approvedCodeBox" readonly></textarea>
       <div id="adminJobsList"></div>
+      <h3 style="margin:18px 0 6px;">إدارة باقات الشركات</h3>
+      <div id="adminCompaniesList"></div>
     </section>
 
-    <section class="jobs-grid" id="jobsGrid"></section>
+    <div class="section-title"><h2>الوظائف المعتمدة</h2></div>
+    <section class="grid" id="jobsGrid"></section>
+
+    <div class="section-title"><h2>بروفايلات الشركات</h2></div>
+    <section class="grid" id="companiesGrid"></section>
+
+    <div class="section-title"><h2>بروفايلات الباحثين عن عمل (الأرقام مقفولة بدون باقة)</h2></div>
+    <section class="grid" id="candidatesGrid"></section>
   </main>
 
-  <!-- Modal: Candidate Application -->
-  <div class="modal-backdrop" id="applyModal">
+  <!-- Modal: Company Profile -->
+  <div class="modal-backdrop" id="companyModal">
     <div class="modal">
-      <div class="modal-head">
-        <h2>تقديم على وظيفة</h2>
-        <button class="close-btn" data-close="applyModal">إغلاق</button>
-      </div>
-      <form id="applyForm">
-        <div class="field">
-          <label>المسمى الوظيفي</label>
-          <input id="applyJobTitle" type="text" required />
-        </div>
-        <div class="field">
-          <label>الشركة</label>
-          <input id="applyCompany" type="text" required />
-        </div>
-        <div class="field">
-          <label>الاسم بالكامل</label>
-          <input id="applyName" type="text" required />
-        </div>
-        <div class="field">
-          <label>رقم الهاتف</label>
-          <input id="applyPhone" type="tel" placeholder="01xxxxxxxxx" required />
-        </div>
-        <div class="field">
-          <label>العمر</label>
-          <input id="applyAge" type="number" min="16" max="70" required />
-        </div>
-        <div class="field">
-          <label>المؤهل العلمي</label>
-          <input id="applyQual" type="text" required />
-        </div>
-        <div class="field">
-          <label>المنطقة</label>
-          <input id="applyArea" type="text" required />
-        </div>
-        <div class="field">
-          <label>الخبرة</label>
-          <input id="applyExp" type="text" placeholder="مثال: سنتان في المبيعات" />
-        </div>
-        <div class="field">
-          <label>ملاحظات</label>
-          <textarea id="applyNotes" rows="2"></textarea>
-        </div>
-        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">
-          إرسال الطلب عبر واتساب
-        </button>
+      <div class="modal-head"><h2>تسجيل كشركة</h2><button class="close-btn" data-close="companyModal">إغلاق</button></div>
+      <form id="companyForm">
+        <div class="field"><label>اسم الشركة</label><input id="compName" required /></div>
+        <div class="field"><label>مسؤول التوظيف / HR</label><input id="compHr" required /></div>
+        <div class="field"><label>المنطقة</label><input id="compArea" required /></div>
+        <div class="field"><label>رقم واتساب الشركة</label><input id="compPhone" required /></div>
+        <div class="field"><label>لوجو الشركة</label><input id="compLogo" type="file" accept="image/*" /></div>
+        <div class="field"><label>نبذة عن الشركة</label><textarea id="compBio" rows="2" required></textarea></div>
+        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">حفظ البروفايل وإرسال نسخة لواتساب</button>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Employer Request Job Posting (Pending Admin Approval) -->
+  <!-- Modal: Candidate Profile -->
+  <div class="modal-backdrop" id="candidateModal">
+    <div class="modal">
+      <div class="modal-head"><h2>تسجيل كباحث عن عمل</h2><button class="close-btn" data-close="candidateModal">إغلاق</button></div>
+      <form id="candidateForm">
+        <div class="field"><label>الاسم بالكامل</label><input id="candName" required /></div>
+        <div class="field"><label>المسمى الوظيفي المطلوب</label><input id="candRole" required /></div>
+        <div class="field"><label>المنطقة</label><input id="candArea" required /></div>
+        <div class="field"><label>رقم الهاتف (يُقفل للشركات غير المفعّلة)</label><input id="candPhone" required /></div>
+        <div class="field"><label>الصورة الشخصية</label><input id="candPhoto" type="file" accept="image/*" /></div>
+        <div class="field"><label>الخبرة والمؤهل</label><textarea id="candBio" rows="2" required></textarea></div>
+        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">حفظ البروفايل وإرسال نسخة لواتساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Request Job Posting -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal">
-      <div class="modal-head">
-        <h2>طلب نشر وظيفة (بانتظار الموافقة)</h2>
-        <button class="close-btn" data-close="postModal">إغلاق</button>
-      </div>
-      <div class="notice">
-        الإعلان لن يُنشر تلقائياً على الموقع؛ سيتم إرساله للإدارة على واتساب للموافقة أولاً.
-      </div>
+      <div class="modal-head"><h2>طلب نشر وظيفة (بانتظار الموافقة)</h2><button class="close-btn" data-close="postModal">إغلاق</button></div>
+      <div class="notice">الإعلان لا يُنشر تلقائياً؛ يُرسل لواتساب الإدارة للمراجعة أولاً.</div>
       <form id="postForm">
-        <div class="field">
-          <label>المسمى الوظيفي</label>
-          <input id="postTitle" type="text" required />
-        </div>
-        <div class="field">
-          <label>اسم الشركة</label>
-          <input id="postCompany" type="text" required />
-        </div>
-        <div class="field">
-          <label>المنطقة</label>
-          <input id="postArea" type="text" required />
-        </div>
+        <div class="field"><label>المسمى الوظيفي</label><input id="postTitle" required /></div>
+        <div class="field"><label>اسم الشركة</label><input id="postCompany" required /></div>
+        <div class="field"><label>المنطقة</label><input id="postArea" required /></div>
         <div class="field">
           <label>نوع الدوام</label>
           <select id="postType">
@@ -352,149 +190,371 @@
             <option value="عن بُعد">عن بُعد</option>
           </select>
         </div>
-        <div class="field">
-          <label>رقم تواصل الشركة / HR</label>
-          <input id="postContact" type="tel" placeholder="01xxxxxxxxx" required />
-        </div>
-        <div class="field">
-          <label>تفاصيل مختصرة</label>
-          <textarea id="postDesc" rows="3" required></textarea>
-        </div>
-        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">
-          إرسال للإدارة للموافقة عبر واتساب
-        </button>
+        <div class="field"><label>رقم تواصل الشركة</label><input id="postContact" required /></div>
+        <div class="field"><label>تفاصيل مختصرة</label><textarea id="postDesc" rows="3" required></textarea></div>
+        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">إرسال للمراجعة عبر واتساب</button>
       </form>
     </div>
   </div>
 
-  <footer>
-    باب شغل (BabShoghl) — استقبال الطلبات والمراجعات عبر واتساب 01144600259
-  </footer>
+  <!-- Modal: Plans -->
+  <div class="modal-backdrop" id="plansModal">
+    <div class="modal">
+      <div class="modal-head"><h2>باقات فتح أرقام المرشحين</h2><button class="close-btn" data-close="plansModal">إغلاق</button></div>
+      <div class="notice">نسخة تجريبية على المتصفح؛ للاشتراك الفعلي يُرسل الطلب إلى واتساب الإدارة 01144600259.</div>
+      <form id="planRequestForm">
+        <div class="field"><label>اسم الشركة</label><input id="planCompany" required /></div>
+        <div class="field">
+          <label>الباقة</label>
+          <select id="planTier">
+            <option value="باقة 10 أرقام">باقة 10 أرقام</option>
+            <option value="باقة 30 رقم">باقة 30 رقم</option>
+            <option value="باقة شهرية مفتوحة">باقة شهرية مفتوحة</option>
+          </select>
+        </div>
+        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">طلب تفعيل الباقة عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Apply -->
+  <div class="modal-backdrop" id="applyModal">
+    <div class="modal">
+      <div class="modal-head"><h2>تقديم على وظيفة</h2><button class="close-btn" data-close="applyModal">إغلاق</button></div>
+      <form id="applyForm">
+        <div class="field"><label>المسمى الوظيفي</label><input id="applyJobTitle" required /></div>
+        <div class="field"><label>الشركة</label><input id="applyCompany" required /></div>
+        <div class="field"><label>الاسم بالكامل</label><input id="applyName" required /></div>
+        <div class="field"><label>رقم الهاتف</label><input id="applyPhone" required /></div>
+        <div class="field"><label>المنطقة</label><input id="applyArea" required /></div>
+        <div class="field"><label>الخبرة</label><textarea id="applyExp" rows="2"></textarea></div>
+        <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">إرسال الطلب عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>باب شغل (BabShoghl) — واتساب الإدارة 01144600259</footer>
 
   <script>
     const WHATSAPP_NUMBER = "201144600259";
-    const ADMIN_PIN = "2026"; // غيّر الرقم السري هنا قبل الرفع
-
-    // الوظائف المعتمدة التي يراها كل الزوار (ابدأها فارغة لحذف أي وظائف قديمة)
-    let APPROVED_JOBS = [];
-
-    let isAdminUnlocked = false;
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function buildApprovedCode() {
-      return `const APPROVED_JOBS = ${JSON.stringify(APPROVED_JOBS, null, 2)};`;
-    }
-
-    function renderAdminBox() {
-      document.getElementById("approvedCodeBox").value = buildApprovedCode();
-      const list = document.getElementById("adminJobsList");
-      if (!APPROVED_JOBS.length) {
-        list.innerHTML = `<div style="margin-top:10px;font-size:13px;color:var(--muted);">لا توجد وظائف في القائمة حالياً.</div>`;
-        return;
-      }
-      list.innerHTML = APPROVED_JOBS.map((job, idx) => `
-        <div class="admin-list-item">
-          <div>
-            <strong>${escapeHtml(job.title)}</strong> — ${escapeHtml(job.company)} (${escapeHtml(job.area)})
-          </div>
-          <button class="btn-danger" type="button" onclick="removeJob(${idx})">حذف</button>
-        </div>
-      `).join("");
-    }
-
-    window.removeJob = function(index) {
-      APPROVED_JOBS.splice(index, 1);
-      renderJobs();
-      renderAdminBox();
-      document.getElementById("adminStatus").textContent = "تم الحذف. انسخ السطر المحدّث واحفظه في GitHub.";
+    const ADMIN_PIN = "2026";
+    const KEYS = {
+      companies: "babshoghl_all_companies_v1",
+      candidates: "babshoghl_all_candidates_v1",
+      unlocks: "babshoghl_all_unlocks_v1",
+      activeCompany: "babshoghl_all_active_company_v1"
     };
 
-    function renderJobs() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const area = document.getElementById("areaFilter").value;
-      const grid = document.getElementById("jobsGrid");
+    // الوظائف المعتمدة فقط (ابدأها فارغة لحذف أي وظائف قديمة)
+    let APPROVED_JOBS = [];
 
-      const filtered = APPROVED_JOBS.filter(j => {
-        const matchesQuery = !q ||
-          j.title.toLowerCase().includes(q) ||
-          j.company.toLowerCase().includes(q) ||
-          j.desc.toLowerCase().includes(q);
-        const matchesArea = !area || j.area === area;
-        return matchesQuery && matchesArea;
+    let companies = load(KEYS.companies, [
+      { id: "comp-demo", name: "شركة تجريبية (بدون باقة)", hr: "HR", area: "مدينة بدر", phone: "01144600259", bio: "حساب تجريبي لاختبار قفل الأرقام.", planStatus: "locked", credits: 0, logo: "" }
+    ]);
+    let candidates = load(KEYS.candidates, []);
+    let unlocks = load(KEYS.unlocks, {});
+    let activeCompanyId = localStorage.getItem(KEYS.activeCompany) || (companies[0] && companies[0].id) || "";
+    let isAdminUnlocked = false;
+
+    function load(k, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fallback; } catch { return fallback; }
+    }
+    function saveAll() {
+      try {
+        localStorage.setItem(KEYS.companies, JSON.stringify(companies));
+        localStorage.setItem(KEYS.candidates, JSON.stringify(candidates));
+        localStorage.setItem(KEYS.unlocks, JSON.stringify(unlocks));
+        localStorage.setItem(KEYS.activeCompany, activeCompanyId);
+      } catch { alert("مساحة التخزين في المتصفح ممتلئة؛ جرّب صورة أصغر."); }
+    }
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function normalizeEgPhone(phone) {
+      const d = String(phone || "").replace(/\D/g, "");
+      if (d.startsWith("20")) return d;
+      if (d.startsWith("0")) return "2" + d;
+      return "20" + d;
+    }
+    function maskPhone(phone) {
+      const d = String(phone || "").replace(/\D/g, "");
+      if (d.length < 5) return "••••••";
+      return `${d.slice(0, 3)}••••••${d.slice(-2)}`;
+    }
+    function toSmallImage(file) {
+      return new Promise((res) => {
+        if (!file) return res("");
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            const s = Math.min(200 / img.width, 200 / img.height, 1);
+            c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            res(c.toDataURL("image/jpeg", 0.75));
+          };
+          img.src = r.result;
+        };
+        r.readAsDataURL(file);
       });
+    }
+    function sendWhatsApp(lines) {
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    }
+    function getActiveCompany() {
+      return companies.find(c => c.id === activeCompanyId) || companies[0] || null;
+    }
+    function matchesFilter(text, area) {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const fArea = document.getElementById("areaFilter").value;
+      return (!q || text.toLowerCase().includes(q)) && (!fArea || area === fArea);
+    }
+    function buildApprovedCode() {
+      return `let APPROVED_JOBS = ${JSON.stringify(APPROVED_JOBS, null, 2)};`;
+    }
 
-      if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="empty-box">
-            <strong>لا توجد وظائف منشورة حالياً.</strong>
-            <div>أي إعلان جديد يُرسل للإدارة أولاً للموافقة قبل ظهوره هنا.</div>
-          </div>
-        `;
+    function renderCompanySelect() {
+      const sel = document.getElementById("activeCompanySelect");
+      sel.innerHTML = companies.map(c =>
+        `<option value="${esc(c.id)}" ${c.id === activeCompanyId ? "selected" : ""}>الشركة الحالية: ${esc(c.name)} (${c.planStatus === "active" ? `مفعّلة • رصيد: ${c.credits}` : "مقفولة"})</option>`
+      ).join("");
+    }
+
+    function renderJobs() {
+      const grid = document.getElementById("jobsGrid");
+      const list = APPROVED_JOBS.filter(j => matchesFilter(`${j.title} ${j.company} ${j.desc}`, j.area));
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-box"><strong>لا توجد وظائف منشورة حالياً.</strong><div>أي إعلان جديد يُرسل للإدارة أولاً للموافقة.</div></div>`;
         return;
       }
-
-      grid.innerHTML = filtered.map((job, idx) => `
-        <article class="job-card">
+      grid.innerHTML = list.map((job, idx) => `
+        <article class="card">
           <div>
-            <div class="company">${escapeHtml(job.company)}</div>
-            <h3 class="job-title">${escapeHtml(job.title)}</h3>
-            <p style="margin:0;color:#334155;font-size:14px;">${escapeHtml(job.desc)}</p>
-            <div class="meta">
-              <span class="tag">${escapeHtml(job.area)}</span>
-              <span class="tag">${escapeHtml(job.type)}</span>
-            </div>
+            <div class="company-lbl">${esc(job.company)}</div>
+            <h3 style="margin:0 0 6px;">${esc(job.title)}</h3>
+            <p style="margin:0;color:#334155;font-size:14px;">${esc(job.desc)}</p>
+            <div class="meta"><span class="tag">${esc(job.area)}</span><span class="tag">${esc(job.type)}</span></div>
           </div>
-          <button class="btn-wa" onclick="openApply(${idx})">قدّم الآن عبر واتساب</button>
+          <button class="btn-wa" type="button" onclick="openApply(${idx})">قدّم الآن عبر واتساب</button>
         </article>
       `).join("");
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function renderCompanies() {
+      const grid = document.getElementById("companiesGrid");
+      const list = companies.filter(c => matchesFilter(`${c.name} ${c.hr} ${c.bio}`, c.area));
+      if (!list.length) { grid.innerHTML = `<div class="empty-box">لا توجد بروفايلات شركات مطابقة.</div>`; return; }
+      grid.innerHTML = list.map(c => `
+        <article class="card">
+          <div>
+            <div class="top">
+              <img class="avatar" src="${c.logo || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23e2e8f0'/%3E%3C/svg%3E"}" alt="" />
+              <div>
+                <strong>${esc(c.name)}</strong>
+                <div style="font-size:12.5px;color:var(--muted);">HR: ${esc(c.hr || "-")} • ${esc(c.area)}</div>
+                <span class="badge ${c.planStatus === "active" ? "badge-active" : "badge-locked"}">
+                  ${c.planStatus === "active" ? `باقة مفعّلة (${c.credits} رصيد)` : "بدون باقة"}
+                </span>
+              </div>
+            </div>
+            <p style="margin:10px 0 0;font-size:13.5px;color:#334155;">${esc(c.bio || "")}</p>
+          </div>
+          <a class="btn-wa" style="text-decoration:none;justify-content:center;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(normalizeEgPhone(c.phone))}">تواصل مع الشركة</a>
+        </article>
+      `).join("");
+    }
 
-    window.openApply = function(index) {
-      const job = APPROVED_JOBS[index] || {};
-      document.getElementById("applyJobTitle").value = job.title || "";
-      document.getElementById("applyCompany").value = job.company || "";
-      document.getElementById("applyArea").value = job.area || "";
+    function renderCandidates() {
+      const grid = document.getElementById("candidatesGrid");
+      const comp = getActiveCompany();
+      const unlockedIds = (comp && unlocks[comp.id]) || [];
+      const list = candidates.filter(p => matchesFilter(`${p.name} ${p.role} ${p.bio}`, p.area));
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-box">لا توجد بروفايلات باحثين عن عمل بعد. جرّب "تسجيل كباحث عن عمل".</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const isUnlocked = unlockedIds.includes(p.id);
+        return `
+          <article class="card">
+            <div>
+              <div class="top">
+                <img class="avatar" src="${p.photo || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23e2e8f0'/%3E%3C/svg%3E"}" alt="" />
+                <div>
+                  <strong>${esc(p.name)}</strong>
+                  <div class="company-lbl">${esc(p.role)}</div>
+                  <div style="font-size:12px;color:var(--muted);">${esc(p.area)}</div>
+                </div>
+              </div>
+              <p style="margin:10px 0;font-size:13.5px;color:#334155;">${esc(p.bio)}</p>
+            </div>
+            <div>
+              <div class="phone-box">
+                <span>${isUnlocked ? esc(p.phone) : maskPhone(p.phone)}</span>
+                <span class="badge ${isUnlocked ? "badge-active" : "badge-locked"}">${isUnlocked ? "مفتوح" : "🔒 مقفول"}</span>
+              </div>
+              <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                ${isUnlocked
+                  ? `<a class="btn-wa" style="text-decoration:none;flex:1;justify-content:center;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(normalizeEgPhone(p.phone))}">واتساب المرشح</a>`
+                  : `<button class="btn-warn" style="flex:1;justify-content:center;" type="button" onclick="unlockCandidate('${p.id}')">🔓 فتح الرقم (1 رصيد)</button>`
+                }
+                <button class="btn-danger" type="button" onclick="deleteCandidate('${p.id}')">حذف</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAdminPanel() {
+      document.getElementById("approvedCodeBox").value = buildApprovedCode();
+      document.getElementById("adminJobsList").innerHTML = APPROVED_JOBS.length
+        ? APPROVED_JOBS.map((job, idx) => `
+            <div class="admin-row">
+              <div><strong>${esc(job.title)}</strong> — ${esc(job.company)} (${esc(job.area)})</div>
+              <button class="btn-danger" type="button" onclick="removeJob(${idx})">حذف</button>
+            </div>
+          `).join("")
+        : `<div style="margin-top:8px;font-size:13px;color:var(--muted);">لا توجد وظائف معتمدة حالياً.</div>`;
+
+      document.getElementById("adminCompaniesList").innerHTML = companies.map((c, i) => `
+        <div class="admin-row">
+          <div><strong>${esc(c.name)}</strong> — الحالة: <b>${c.planStatus === "active" ? "مفعّلة" : "مقفولة"}</b> — الرصيد: <b>${c.credits}</b></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-wa" type="button" onclick="activatePlan(${i}, 10)">تفعيل +10</button>
+            <button class="btn-outline" type="button" onclick="activatePlan(${i}, 30)">تفعيل +30</button>
+            <button class="btn-danger" type="button" onclick="lockPlan(${i})">إيقاف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.removeJob = (i) => { APPROVED_JOBS.splice(i, 1); renderJobs(); renderAdminPanel(); };
+    window.activatePlan = (i, n) => { companies[i].planStatus = "active"; companies[i].credits = (companies[i].credits || 0) + n; saveAll(); renderAll(); };
+    window.lockPlan = (i) => { companies[i].planStatus = "locked"; saveAll(); renderAll(); };
+    window.deleteCandidate = (id) => { candidates = candidates.filter(c => c.id !== id); saveAll(); renderCandidates(); };
+    window.unlockCandidate = (candidateId) => {
+      const comp = getActiveCompany();
+      if (!comp) return;
+      if (comp.planStatus !== "active" || (comp.credits || 0) <= 0) {
+        alert("هذه الشركة غير مفعّلة أو رصيدها 0. اطلب باقة أو فعّلها من لوحة الأدمن.");
+        return;
+      }
+      unlocks[comp.id] = unlocks[comp.id] || [];
+      if (!unlocks[comp.id].includes(candidateId)) {
+        unlocks[comp.id].push(candidateId);
+        comp.credits -= 1;
+        if (comp.credits === 0) comp.planStatus = "locked";
+        saveAll(); renderAll();
+      }
+    };
+    window.openApply = (idx) => {
+      const j = APPROVED_JOBS[idx] || {};
+      document.getElementById("applyJobTitle").value = j.title || "";
+      document.getElementById("applyCompany").value = j.company || "";
+      document.getElementById("applyArea").value = j.area || "";
       openModal("applyModal");
     };
 
-    document.querySelectorAll("[data-close]").forEach(btn => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    const openModal = id => document.getElementById(id).classList.add("open");
+    const closeModal = id => document.getElementById(id).classList.remove("open");
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
+
+    document.getElementById("openCompanyBtn").addEventListener("click", () => openModal("companyModal"));
+    document.getElementById("openCandidateBtn").addEventListener("click", () => openModal("candidateModal"));
+    document.getElementById("openPostBtn").addEventListener("click", () => openModal("postModal"));
+    document.getElementById("openPlansBtn").addEventListener("click", () => openModal("plansModal"));
+
+    document.getElementById("activeCompanySelect").addEventListener("change", (e) => { activeCompanyId = e.target.value; saveAll(); renderCandidates(); });
+    document.getElementById("searchInput").addEventListener("input", () => { renderJobs(); renderCompanies(); renderCandidates(); });
+    document.getElementById("areaFilter").addEventListener("change", () => { renderJobs(); renderCompanies(); renderCandidates(); });
+
+    document.getElementById("companyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const logo = await toSmallImage(document.getElementById("compLogo").files[0]);
+      const item = {
+        id: "comp-" + Date.now(),
+        name: document.getElementById("compName").value.trim(),
+        hr: document.getElementById("compHr").value.trim(),
+        area: document.getElementById("compArea").value.trim(),
+        phone: document.getElementById("compPhone").value.trim(),
+        bio: document.getElementById("compBio").value.trim(),
+        planStatus: "locked",
+        credits: 0,
+        logo
+      };
+      companies.unshift(item);
+      activeCompanyId = item.id;
+      saveAll(); renderAll();
+      sendWhatsApp(["تسجيل شركة جديدة — باب شغل", `الشركة: ${item.name}`, `HR: ${item.hr}`, `المنطقة: ${item.area}`, `الهاتف: ${item.phone}`]);
+      e.target.reset(); closeModal("companyModal");
     });
-    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.remove("open");
-      });
+
+    document.getElementById("candidateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const photo = await toSmallImage(document.getElementById("candPhoto").files[0]);
+      const item = {
+        id: "cand-" + Date.now(),
+        name: document.getElementById("candName").value.trim(),
+        role: document.getElementById("candRole").value.trim(),
+        area: document.getElementById("candArea").value.trim(),
+        phone: document.getElementById("candPhone").value.trim(),
+        bio: document.getElementById("candBio").value.trim(),
+        photo
+      };
+      candidates.unshift(item);
+      saveAll(); renderCandidates();
+      sendWhatsApp(["تسجيل باحث عن عمل — باب شغل", `الاسم: ${item.name}`, `المسمى: ${item.role}`, `المنطقة: ${item.area}`, `الهاتف: ${item.phone}`]);
+      e.target.reset(); closeModal("candidateModal");
+    });
+
+    document.getElementById("postForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendWhatsApp([
+        "طلب مراجعة وموافقة لنشر وظيفة — باب شغل",
+        `المسمى: ${document.getElementById("postTitle").value.trim()}`,
+        `الشركة: ${document.getElementById("postCompany").value.trim()}`,
+        `المنطقة: ${document.getElementById("postArea").value.trim()}`,
+        `الدوام: ${document.getElementById("postType").value}`,
+        `التواصل: ${document.getElementById("postContact").value.trim()}`,
+        `التفاصيل: ${document.getElementById("postDesc").value.trim()}`
+      ]);
+      e.target.reset(); closeModal("postModal");
+    });
+
+    document.getElementById("planRequestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendWhatsApp([
+        "طلب اشتراك في باقة — باب شغل",
+        `الشركة: ${document.getElementById("planCompany").value.trim()}`,
+        `الباقة: ${document.getElementById("planTier").value}`
+      ]);
+      e.target.reset(); closeModal("plansModal");
+    });
+
+    document.getElementById("applyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendWhatsApp([
+        "طلب تقديم جديد — باب شغل",
+        `الوظيفة: ${document.getElementById("applyJobTitle").value.trim()}`,
+        `الشركة: ${document.getElementById("applyCompany").value.trim()}`,
+        `الاسم: ${document.getElementById("applyName").value.trim()}`,
+        `الهاتف: ${document.getElementById("applyPhone").value.trim()}`,
+        `المنطقة: ${document.getElementById("applyArea").value.trim()}`,
+        `الخبرة: ${document.getElementById("applyExp").value.trim() || "غير مذكور"}`
+      ]);
+      e.target.reset(); closeModal("applyModal");
     });
 
     document.getElementById("adminToggleBtn").addEventListener("click", () => {
-      if (isAdminUnlocked) {
-        document.getElementById("adminPanel").classList.toggle("open");
-        return;
-      }
+      if (isAdminUnlocked) { document.getElementById("adminPanel").classList.toggle("open"); return; }
       const pin = prompt("أدخل الرقم السري للأدمن:");
-      if (pin === ADMIN_PIN) {
-        isAdminUnlocked = true;
-        document.getElementById("adminPanel").classList.add("open");
-        renderAdminBox();
-      } else if (pin !== null) {
-        alert("الرقم السري غير صحيح.");
-      }
+      if (pin === ADMIN_PIN) { isAdminUnlocked = true; document.getElementById("adminPanel").classList.add("open"); renderAdminPanel(); }
+      else if (pin !== null) alert("الرقم السري غير صحيح.");
     });
-
-    document.getElementById("lockAdminBtn").addEventListener("click", () => {
-      isAdminUnlocked = false;
-      document.getElementById("adminPanel").classList.remove("open");
-    });
+    document.getElementById("lockAdminBtn").addEventListener("click", () => { isAdminUnlocked = false; document.getElementById("adminPanel").classList.remove("open"); });
 
     document.getElementById("adminAddJobForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -505,89 +565,26 @@
         type: document.getElementById("adminType").value,
         desc: document.getElementById("adminDesc").value.trim()
       });
-      e.target.reset();
-      renderJobs();
-      renderAdminBox();
-      document.getElementById("adminStatus").textContent = "تمت الإضافة في المعاينة. انسخ سطر APPROVED_JOBS واحفظه في GitHub لنشره للزوار.";
+      e.target.reset(); renderJobs(); renderAdminPanel();
+      document.getElementById("adminStatus").textContent = "تمت الإضافة. انسخ APPROVED_JOBS واحفظه في GitHub.";
     });
 
     document.getElementById("copyCodeBtn").addEventListener("click", async () => {
-      const text = buildApprovedCode();
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById("adminStatus").textContent = "تم نسخ سطر APPROVED_JOBS! الصقه مكان السطر القديم في index.html على GitHub.";
-      } catch {
-        const box = document.getElementById("approvedCodeBox");
-        box.select();
-        document.execCommand("copy");
-        document.getElementById("adminStatus").textContent = "تم تحديد/نسخ الكود.";
-      }
+      try { await navigator.clipboard.writeText(buildApprovedCode()); } catch { document.getElementById("approvedCodeBox").select(); document.execCommand("copy"); }
+      document.getElementById("adminStatus").textContent = "تم نسخ APPROVED_JOBS.";
     });
 
     document.getElementById("downloadJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(APPROVED_JOBS, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "jobs.json";
-      a.click();
-      URL.revokeObjectURL(url);
+      const a = document.createElement("a"); a.href = url; a.download = "jobs.json"; a.click(); URL.revokeObjectURL(url);
     });
 
-    function sendWhatsApp(lines) {
-      const text = encodeURIComponent(lines.join("\n"));
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+    function renderAll() {
+      renderCompanySelect(); renderJobs(); renderCompanies(); renderCandidates();
+      if (isAdminUnlocked) renderAdminPanel();
     }
-
-    document.getElementById("openQuickApplyBtn").addEventListener("click", () => {
-      document.getElementById("applyForm").reset();
-      openModal("applyModal");
-    });
-
-    document.getElementById("openPostBtn").addEventListener("click", () => {
-      document.getElementById("postForm").reset();
-      openModal("postModal");
-    });
-
-    document.getElementById("applyForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const lines = [
-        "طلب تقديم جديد — باب شغل (BabShoghl)",
-        "----------------------------------",
-        `المسمى الوظيفى: ${document.getElementById("applyJobTitle").value.trim()}`,
-        `الشركة: ${document.getElementById("applyCompany").value.trim()}`,
-        `الاسم بالكامل: ${document.getElementById("applyName").value.trim()}`,
-        `الهاتف: ${document.getElementById("applyPhone").value.trim()}`,
-        `العمر: ${document.getElementById("applyAge").value.trim()}`,
-        `المؤهل العلمى: ${document.getElementById("applyQual").value.trim()}`,
-        `المنطقة: ${document.getElementById("applyArea").value.trim()}`,
-        `الخبرة: ${document.getElementById("applyExp").value.trim() || "غير مذكور"}`,
-        `ملاحظات: ${document.getElementById("applyNotes").value.trim() || "لا يوجد"}`
-      ];
-      sendWhatsApp(lines);
-      closeModal("applyModal");
-    });
-
-    document.getElementById("postForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const lines = [
-        "طلب مراجعة وموافقة لنشر وظيفة — باب شغل (BabShoghl)",
-        "--------------------------------------------------",
-        `المسمى الوظيفى: ${document.getElementById("postTitle").value.trim()}`,
-        `الشركة: ${document.getElementById("postCompany").value.trim()}`,
-        `المنطقة: ${document.getElementById("postArea").value.trim()}`,
-        `نوع الدوام: ${document.getElementById("postType").value}`,
-        `تواصل الشركة: ${document.getElementById("postContact").value.trim()}`,
-        `التفاصيل: ${document.getElementById("postDesc").value.trim()}`
-      ];
-      sendWhatsApp(lines);
-      closeModal("postModal");
-    });
-
-    document.getElementById("searchInput").addEventListener("input", renderJobs);
-    document.getElementById("areaFilter").addEventListener("change", renderJobs);
-
-    renderJobs();
+    renderAll();
   </script>
 </body>
 </html>
