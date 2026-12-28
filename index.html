@@ -40,22 +40,19 @@
     .brand h1 { margin: 0; font-size: 28px; }
     .brand p { margin: 4px 0 0; opacity: 0.9; font-size: 14px; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    button, .btn {
+    button {
       border: 0;
       border-radius: 10px;
       padding: 10px 16px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     .btn-primary { background: #fff; color: var(--primary-dark); }
     .btn-wa { background: var(--wa); color: #fff; }
-    .btn-outline { background: transparent; color: var(--primary-dark); border: 1px solid var(--border); }
-
     .filters {
       margin: -22px auto 20px;
       background: var(--card);
@@ -63,7 +60,7 @@
       border-radius: var(--radius);
       padding: 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
     }
@@ -82,6 +79,15 @@
       gap: 14px;
       margin-bottom: 40px;
     }
+    .empty-box {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
     .job-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -96,7 +102,6 @@
     .company { color: var(--primary-dark); font-weight: 700; font-size: 14px; }
     .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
     .tag { background: #f1f5f9; padding: 4px 10px; border-radius: 999px; }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -127,6 +132,15 @@
     .close-btn { background: #f1f5f9; color: var(--text); padding: 6px 12px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .notice {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
     footer {
       text-align: center;
       color: var(--muted);
@@ -140,10 +154,10 @@
     <div class="container top-bar">
       <div class="brand">
         <h1>باب شغل — BabShoghl</h1>
-        <p>منصة توظيف سريعة في مصر — قدّم مباشرة عبر واتساب</p>
+        <p>منصة توظيف سريعة في مصر — نشر الوظائف يتم بعد مراجعة الإدارة</p>
       </div>
       <div class="actions">
-        <button class="btn-primary" id="openPostBtn">+ أضف وظيفة</button>
+        <button class="btn-primary" id="openPostBtn">اطلب نشر وظيفة (للمراجعة)</button>
         <button class="btn-wa" id="openQuickApplyBtn">تقديم سريع واتساب</button>
       </div>
     </div>
@@ -160,7 +174,6 @@
         <option value="مدينة نصر">مدينة نصر</option>
         <option value="المعادي">المعادي</option>
       </select>
-      <button class="btn-outline" id="exportCsvBtn">تصدير الوظائف CSV</button>
     </section>
 
     <section class="jobs-grid" id="jobsGrid"></section>
@@ -217,12 +230,15 @@
     </div>
   </div>
 
-  <!-- Modal: Employer Post Job -->
+  <!-- Modal: Employer Request Job Posting (Pending Admin Approval) -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal">
       <div class="modal-head">
-        <h2>إضافة إعلان وظيفة</h2>
+        <h2>طلب نشر وظيفة (بانتظار الموافقة)</h2>
         <button class="close-btn" data-close="postModal">إغلاق</button>
+      </div>
+      <div class="notice">
+        الإعلان لن يُنشر تلقائياً على الموقع؛ سيتم إرساله للإدارة على واتساب للموافقة أولاً.
       </div>
       <form id="postForm">
         <div class="field">
@@ -246,62 +262,29 @@
           </select>
         </div>
         <div class="field">
+          <label>رقم تواصل الشركة / HR</label>
+          <input id="postContact" type="tel" placeholder="01xxxxxxxxx" required />
+        </div>
+        <div class="field">
           <label>تفاصيل مختصرة</label>
           <textarea id="postDesc" rows="3" required></textarea>
         </div>
         <button class="btn-wa" type="submit" style="width:100%;justify-content:center;">
-          حفظ وإرسال للمراجعة عبر واتساب
+          إرسال للإدارة للموافقة عبر واتساب
         </button>
       </form>
     </div>
   </div>
 
   <footer>
-    باب شغل (BabShoghl) — استقبال الطلبات مباشرة عبر واتساب 01144600259
+    باب شغل (BabShoghl) — استقبال الطلبات والمراجعات عبر واتساب 01144600259
   </footer>
 
   <script>
     const WHATSAPP_NUMBER = "201144600259";
-    const STORAGE_KEY = "babshoghl_jobs_v1";
 
-    const defaultJobs = [
-      {
-        title: "أخصائي موارد بشرية",
-        company: "شركة فاتيز",
-        area: "التجمع الثالث",
-        type: "دوام كامل",
-        desc: "إدارة ملفات العاملين، التعيينات، ومتابعة الحضور والانصراف."
-      },
-      {
-        title: "كاشير / خدمة عملاء",
-        company: "سمايل للحلويات",
-        area: "مدينة بدر",
-        type: "دوام كامل",
-        desc: "استقبال العملاء، محاسبة الطلبات، والحفاظ على جودة الخدمة."
-      },
-      {
-        title: "مندوب مبيعات ميداني",
-        company: "مجموعة العبور التجارية",
-        area: "العبور",
-        type: "دوام كامل",
-        desc: "متابعة العملاء الحاليين وفتح حسابات جديدة في المنطقة."
-      }
-    ];
-
-    function loadJobs() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) && saved.length ? saved : defaultJobs;
-      } catch {
-        return defaultJobs;
-      }
-    }
-
-    let jobs = loadJobs();
-
-    function saveJobs() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
-    }
+    // قائمة الوظائف المعتمدة للنشر فقط (فارغة حالياً لحذف أي وظائف قديمة)
+    const APPROVED_JOBS = [];
 
     function escapeHtml(str) {
       return String(str || "")
@@ -316,7 +299,7 @@
       const area = document.getElementById("areaFilter").value;
       const grid = document.getElementById("jobsGrid");
 
-      const filtered = jobs.filter(j => {
+      const filtered = APPROVED_JOBS.filter(j => {
         const matchesQuery = !q ||
           j.title.toLowerCase().includes(q) ||
           j.company.toLowerCase().includes(q) ||
@@ -326,7 +309,12 @@
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="job-card"><p class="company">لا توجد وظائف مطابقة للبحث حالياً.</p></div>`;
+        grid.innerHTML = `
+          <div class="empty-box">
+            <strong>لا توجد وظائف منشورة حالياً.</strong>
+            <div>أي إعلان جديد يُرسل للإدارة أولاً للموافقة قبل ظهوره هنا.</div>
+          </div>
+        `;
         return;
       }
 
@@ -355,7 +343,7 @@
     }
 
     window.openApply = function(index) {
-      const job = jobs[index] || {};
+      const job = APPROVED_JOBS[index] || {};
       document.getElementById("applyJobTitle").value = job.title || "";
       document.getElementById("applyCompany").value = job.company || "";
       document.getElementById("applyArea").value = job.area || "";
@@ -413,37 +401,22 @@
         company: document.getElementById("postCompany").value.trim(),
         area: document.getElementById("postArea").value.trim(),
         type: document.getElementById("postType").value,
+        contact: document.getElementById("postContact").value.trim(),
         desc: document.getElementById("postDesc").value.trim()
       };
-      jobs.unshift(newJob);
-      saveJobs();
-      renderJobs();
 
+      // لا يتم الحفظ أو النشر تلقائياً؛ يُرسل للمراجعة فقط
       sendWhatsApp([
-        "إعلان وظيفة جديد — باب شغل (BabShoghl)",
-        "----------------------------------",
+        "طلب مراجعة وموافقة لنشر وظيفة — باب شغل (BabShoghl)",
+        "--------------------------------------------------",
         `المسمى الوظيفى: ${newJob.title}`,
         `الشركة: ${newJob.company}`,
         `المنطقة: ${newJob.area}`,
         `نوع الدوام: ${newJob.type}`,
+        `تواصل الشركة: ${newJob.contact}`,
         `التفاصيل: ${newJob.desc}`
       ]);
       closeModal("postModal");
-    });
-
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const headers = ["المسمى الوظيفى", "الشركة", "المنطقة", "نوع الدوام", "التفاصيل"];
-      const rows = jobs.map(j => [j.title, j.company, j.area, j.type, j.desc]);
-      const csv = "\uFEFF" + [headers, ...rows]
-        .map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","))
-        .join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "babshoghl-jobs.csv";
-      a.click();
-      URL.revokeObjectURL(url);
     });
 
     document.getElementById("searchInput").addEventListener("input", renderJobs);
